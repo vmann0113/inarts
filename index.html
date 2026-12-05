@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인아츠 — 장애예술인의 활동을 기록하고, 후원할 곳을 찾아줍니다</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500&display=swap">
+<style>
+/* Layout: 전시장 — 넉넉한 여백, 큰 글씨, 색면이 작품 자리를 대신한다 */
+:root{
+  --bg:#FDFCFA; --surface:#FFFFFF; --surface-2:#F5F2EC;
+  --fg:#1B1922; --fg-mid:#55505F; --fg-light:#726C7D; --line:#E6E1DA; --line-strong:#8B8591;
+  --ink:#42367D; --ink-fg:#FFFFFF; --ink-soft:#EEEAF7;
+  --sun:#9A6216; --sun-soft:#FBF1DF;
+  --f-head:"Gothic A1","Malgun Gothic",system-ui,sans-serif;
+  --f-serif:"Gowun Batang",ui-serif,Georgia,serif;
+  --f-body:"IBM Plex Sans KR","Malgun Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#16151C; --surface:#1E1C26; --surface-2:#272430;
+    --fg:#F0EDF3; --fg-mid:#B4AEBF; --fg-light:#90899A; --line:#322E3C; --line-strong:#787186;
+    --ink:#A79BE8; --ink-fg:#17141F; --ink-soft:#241F38;
+    --sun:#E8B055; --sun-soft:#2B2316;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16151C; --surface:#1E1C26; --surface-2:#272430;
+  --fg:#F0EDF3; --fg-mid:#B4AEBF; --fg-light:#90899A; --line:#322E3C; --line-strong:#787186;
+  --ink:#A79BE8; --ink-fg:#17141F; --ink-soft:#241F38;
+  --sun:#E8B055; --sun-soft:#2B2316;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:1.02rem;line-height:1.8;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--bg)}
+.wrap{max-width:68rem;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.narrow{max-width:46rem}
+h1,h2,h3,h4{font-family:var(--f-head);font-weight:700;line-height:1.35;text-wrap:balance;margin:0;letter-spacing:-.02em}
+p{margin:0}
+a{color:var(--ink)}
+img{max-width:100%}
+
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:1.2rem;padding-block:.95rem;flex-wrap:wrap}
+.brand{font-family:var(--f-head);font-weight:800;font-size:1.3rem;letter-spacing:-.03em;margin-right:auto;text-decoration:none;color:var(--fg)}
+.brand i{font-style:normal;color:var(--ink)}
+.navlink{font-size:.92rem;color:var(--fg-mid);text-decoration:none;white-space:nowrap;padding-bottom:.15rem;border-bottom:2px solid transparent}
+.navlink:hover{color:var(--ink)}
+.navlink.on{color:var(--ink);border-bottom-color:var(--ink);font-weight:500}
+.badge{font-family:var(--f-head);font-size:.72rem;font-weight:700;letter-spacing:.06em;background:var(--sun-soft);color:var(--sun);padding:.28rem .6rem;border-radius:99px;white-space:nowrap}
+
+/* page shell */
+.page{padding-block:clamp(2.6rem,6vw,4.2rem)}
+.page.alt{background:var(--surface-2)}
+.kicker{font-family:var(--f-head);font-weight:700;font-size:.8rem;letter-spacing:.14em;color:var(--ink);margin-bottom:.9rem}
+.h2{font-size:clamp(1.55rem,4vw,2.2rem);margin-bottom:1rem}
+.lede{font-size:clamp(1rem,2vw,1.1rem);color:var(--fg-mid);max-width:46ch;font-weight:300}
+.sub{font-size:.96rem;color:var(--fg-mid);max-width:54ch;margin-top:.8rem}
+
+/* hero */
+.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px));background:var(--surface-2);border-bottom:1px solid var(--line)}
+.hero-in{padding-top:calc(env(safe-area-inset-top,0px) + 4.2rem);padding-bottom:4.2rem;max-width:68rem;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.hero h1{font-family:var(--f-serif);font-weight:700;font-size:clamp(2rem,5.6vw,3.4rem);line-height:1.32;letter-spacing:-.03em;max-width:24ch}
+.hero h1 em{font-style:normal;color:var(--ink)}
+.hero .one{margin-top:1.5rem;font-size:clamp(1rem,2.2vw,1.24rem);color:var(--fg-mid);max-width:40ch;font-weight:300;line-height:1.75}
+.demo-note{display:inline-flex;gap:.55rem;margin-bottom:1.6rem;font-size:.85rem;background:var(--sun-soft);color:var(--sun);padding:.45rem .9rem;border-radius:99px;font-weight:500;max-width:52ch;line-height:1.6}
+.cta{display:flex;gap:.8rem;margin-top:2.2rem;flex-wrap:wrap}
+.btn{font-family:var(--f-head);font-weight:700;font-size:.95rem;padding:.8rem 1.5rem;border-radius:10px;text-decoration:none;border:1px solid var(--ink);cursor:pointer;display:inline-block}
+.btn.solid{background:var(--ink);color:var(--ink-fg)}
+.btn.ghost{background:transparent;color:var(--ink)}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:2.6rem}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.7rem 1.4rem;position:relative;min-width:0}
+.step .n{width:2.2rem;height:2.2rem;border-radius:50%;background:var(--ink);color:var(--ink-fg);display:grid;place-items:center;font-family:var(--f-head);font-weight:800;font-size:.95rem;margin-bottom:1rem}
+.step h3{font-size:1.18rem;margin-bottom:.5rem}
+.step p{font-size:.93rem;color:var(--fg-mid)}
+.step::after{content:"→";position:absolute;right:-1rem;top:50%;transform:translateY(-50%);color:var(--fg-light);z-index:2}
+.step:last-child::after{display:none}
+@media (max-width:760px){.flow{grid-template-columns:1fr;gap:.85rem}.step::after{content:"↓";right:auto;left:2.3rem;top:auto;bottom:-.9rem;transform:none}}
+
+/* audience */
+.aud{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1.2rem;margin-top:2.6rem}
+.audbox{border-radius:14px;padding:1.9rem 1.7rem;min-width:0}
+.audbox.a{background:var(--ink-soft)}
+.audbox.b{background:var(--sun-soft)}
+.audbox .who{font-family:var(--f-head);font-weight:700;font-size:.8rem;letter-spacing:.1em;margin-bottom:1.2rem}
+.audbox.a .who{color:var(--ink)}
+.audbox.b .who{color:var(--sun)}
+.audbox h3{font-size:1.42rem;margin-bottom:1.3rem;max-width:18ch}
+.audbox ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.9rem}
+.audbox li{display:grid;grid-template-columns:1.35rem 1fr;gap:.7rem;font-size:.95rem;align-items:start}
+.audbox li b{display:block;font-weight:500}
+.audbox li small{display:block;font-size:.86rem;color:var(--fg-mid);line-height:1.65;margin-top:.1rem}
+.tick{width:1.35rem;height:1.35rem;border-radius:50%;display:grid;place-items:center;font-size:.7rem;font-weight:700;margin-top:.32rem}
+.audbox.a .tick{background:var(--ink);color:var(--ink-fg)}
+.audbox.b .tick{background:var(--sun);color:var(--ink-fg)}
+
+/* artist gallery */
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.2rem;margin-top:2.2rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0;text-decoration:none;color:inherit}
+.card:hover{border-color:var(--ink)}
+.art{aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.art .ph{font-size:.74rem;color:rgba(255,255,255,.92);background:rgba(0,0,0,.3);padding:.25rem .6rem;border-radius:99px}
+.art .sm,.dart .sm{position:absolute;top:.7rem;left:.7rem;z-index:2;font-family:var(--f-head);font-size:.74rem;font-weight:700;background:rgba(20,18,26,.9);color:#fff;padding:.3rem .66rem;border-radius:7px;letter-spacing:.01em}
+.samplenote{display:block;margin:1.4rem 0 0;font-size:.86rem;line-height:1.7;background:var(--sun-soft);color:var(--sun);padding:.85rem 1.1rem;border-radius:10px;max-width:58ch}
+.card-b{padding:1.25rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-b h3{font-size:1.14rem}
+.kind{font-size:.87rem;color:var(--fg-mid)}
+.pills{display:flex;flex-wrap:wrap;gap:.33rem;margin-top:.25rem}
+.pill{font-size:.74rem;padding:.2rem .55rem;border-radius:99px;background:var(--surface-2);color:var(--fg-mid)}
+.pill.on{background:var(--ink-soft);color:var(--ink);font-weight:500}
+.more{margin-top:auto;padding-top:.65rem;font-size:.87rem;color:var(--ink);font-weight:500}
+
+/* artist detail */
+.back{display:inline-block;font-size:.9rem;color:var(--fg-mid);text-decoration:none;margin-bottom:1.6rem}
+.dhead{display:grid;grid-template-columns:minmax(0,18rem) minmax(0,1fr);gap:2.2rem;align-items:start}
+@media (max-width:760px){.dhead{grid-template-columns:1fr;gap:1.4rem}}
+.dart{aspect-ratio:4/3;border-radius:14px;display:grid;place-items:center;position:relative}
+.dhead h1{font-size:clamp(1.7rem,4.5vw,2.4rem);margin-bottom:.5rem}
+.ratio{display:flex;align-items:baseline;gap:.5rem;margin-top:1.2rem}
+.ratio b{font-family:var(--f-head);font-weight:800;font-size:2rem;color:var(--ink);letter-spacing:-.03em}
+.ratio span{font-size:.88rem;color:var(--fg-mid)}
+.bar{height:.4rem;background:var(--line);border-radius:99px;margin-top:.5rem;overflow:hidden;max-width:20rem}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:99px}
+.dsec{margin-top:3rem}
+.dsec h4{font-size:.8rem;letter-spacing:.1em;color:var(--fg-light);margin-bottom:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+.kv{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.55rem;font-size:.94rem}
+.kv li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dotted var(--line);padding-bottom:.45rem}
+.kv li span:last-child{color:var(--fg-mid);text-align:right}
+.tl{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.8rem;font-size:.94rem}
+.tl li{display:grid;grid-template-columns:4.6rem 1fr;gap:.8rem;align-items:baseline}
+.tl time{font-size:.82rem;color:var(--fg-light)}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:2.4rem;margin-top:3rem}
+.notebox{background:var(--ink-soft);border-radius:14px;padding:1.5rem;font-size:.94rem;margin-top:1.4rem}
+
+/* tables */
+.tscroll{overflow-x:auto;margin-top:2rem;border:1px solid var(--line-strong);border-radius:14px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:34rem}
+th,td{text-align:left;padding:.95rem 1.05rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-head);font-weight:700;font-size:.81rem;letter-spacing:.04em;background:var(--surface-2);white-space:nowrap}
+td.fig{font-family:var(--f-head);font-weight:800;font-size:1.12rem;color:var(--ink);white-space:nowrap;letter-spacing:-.02em}
+td small{display:block;color:var(--fg-mid);font-size:.85rem;line-height:1.6}
+tr:last-child td{border-bottom:0}
+.dutytag{font-size:.7rem;background:var(--ink-soft);color:var(--ink);padding:.15rem .45rem;border-radius:99px;font-weight:500;white-space:nowrap}
+
+/* money block */
+.money{margin-top:2.4rem;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.money-top{padding:2rem 1.6rem;text-align:center;background:var(--ink-soft)}
+.eq{font-family:var(--f-head);font-weight:800;font-size:clamp(1.25rem,4.4vw,2.1rem);letter-spacing:-.03em;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap}
+.eq small{font-family:var(--f-body);font-weight:400;font-size:.92rem;color:var(--fg-mid);letter-spacing:0}
+.money-top p{margin-top:.8rem;font-size:.93rem;color:var(--fg-mid)}
+.money-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+.mb{padding:1.7rem;min-width:0}
+.mb+.mb{border-left:1px solid var(--line)}
+@media (max-width:760px){.mb+.mb{border-left:0;border-top:1px solid var(--line)}}
+label{display:block;font-size:.86rem;font-weight:500;margin-bottom:.5rem}
+.seg{display:flex;border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;margin-bottom:1.5rem}
+.seg button{flex:1;padding:.68rem .4rem;background:var(--surface);border:0;font:inherit;font-size:.9rem;color:var(--fg-mid);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line-strong)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--ink-fg);font-weight:500}
+input[type=range]{width:100%;accent-color:var(--ink)}
+input[type=text],input[type=number],textarea,select{width:100%;padding:.6rem .7rem;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--fg);font:inherit;font-size:.93rem;margin-bottom:1rem}
+textarea{min-height:5rem;resize:vertical;line-height:1.6}
+.ask{margin-top:2.8rem;max-width:34rem}
+.askh{font-family:var(--f-head);font-size:1.05rem;font-weight:700;margin-bottom:.3rem}
+.asklede{font-size:.88rem;line-height:1.7;color:var(--fg-mid);margin:.2rem 0 1.6rem}
+.req{color:var(--sun)}
+.opt{font-weight:400;font-size:.78rem;color:var(--fg-light)}
+.fhint{font-size:.82rem;line-height:1.65;color:var(--fg-light);margin:-.55rem 0 1.15rem}
+.ask .btn{margin-top:.5rem}
+.amt{font-family:var(--f-head);font-weight:800;font-size:1.8rem;letter-spacing:-.03em;margin-bottom:.4rem;font-variant-numeric:tabular-nums}
+.hint{font-size:.83rem;color:var(--fg-light);margin-top:.4rem}
+.row{display:flex;justify-content:space-between;gap:1rem;padding:.65rem 0;font-size:.94rem;border-bottom:1px solid var(--line)}
+.row b{font-weight:500;font-variant-numeric:tabular-nums}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:1.1rem;padding-top:1.1rem;border-top:2px solid var(--ink)}
+.total span{font-size:.92rem;font-weight:500}
+.total b{font-family:var(--f-head);font-weight:800;font-size:1.6rem;color:var(--ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+
+/* records */
+.rec{list-style:none;padding:0;margin:2rem 0 0;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.rec li{display:grid;grid-template-columns:5rem 10rem 1fr;gap:1.2rem;padding:1.1rem 0;border-bottom:1px solid var(--line);align-items:start;min-width:0}
+.rec time{font-size:.86rem;color:var(--fg-light);font-variant-numeric:tabular-nums}
+.rec .who2{font-size:.92rem;font-weight:500;min-width:0}
+.rec .what b{display:block;font-weight:500;font-size:.97rem}
+.rec .what small{display:block;color:var(--fg-mid);font-size:.87rem;margin-top:.1rem}
+.rec .k{font-size:.72rem;background:var(--surface-2);color:var(--fg-mid);padding:.15rem .5rem;border-radius:99px;margin-left:.4rem;white-space:nowrap}
+@media (max-width:760px){.rec li{grid-template-columns:1fr;gap:.3rem}.rec .who2{color:var(--fg-mid)}}
+
+/* ethics / stage */
+.numlist{list-style:none;counter-reset:e;padding:0;margin:1.8rem 0 0;display:flex;flex-direction:column;gap:1rem}
+.numlist li{counter-increment:e;display:grid;grid-template-columns:1.9rem 1fr;gap:.8rem;font-size:.96rem;min-width:0}
+.numlist li::before{content:counter(e,decimal-leading-zero);font-family:var(--f-head);font-weight:700;font-size:.8rem;color:var(--ink);padding-top:.3rem}
+.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;margin-top:2.2rem}
+.sbox{border-radius:14px;padding:1.4rem;min-width:0;background:var(--surface);border:1px solid var(--line)}
+.sbox .lbl{font-family:var(--f-head);font-weight:700;font-size:.77rem;letter-spacing:.1em;margin-bottom:.85rem}
+.sbox.yes .lbl{color:var(--ink)}
+.sbox.no .lbl{color:var(--fg-light)}
+.sbox ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.48rem;font-size:.91rem;color:var(--fg-mid)}
+.sbox.yes li::before{content:"● ";color:var(--ink);font-size:.68em}
+.sbox.no li::before{content:"○ ";color:var(--fg-light);font-size:.68em}
+
+/* contact */
+.ctable{margin-top:2rem;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.crow{display:grid;grid-template-columns:7rem 1fr auto;gap:1rem;padding:1rem 1.2rem;border-bottom:1px solid var(--line);align-items:center;min-width:0}
+.crow:last-child{border-bottom:0}
+.crow .cl{font-size:.86rem;color:var(--fg-mid)}
+.crow .cv{font-size:1rem;font-weight:500;word-break:break-all;-webkit-user-select:all;user-select:all}
+.copy{font-family:var(--f-head);font-size:.8rem;font-weight:700;padding:.4rem .75rem;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer;white-space:nowrap}
+.copy:hover{border-color:var(--ink)}
+@media (max-width:620px){.crow{grid-template-columns:1fr auto}.crow .cl{grid-column:1/-1}}
+
+/* manage */
+.mgwrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:2rem;margin-top:2rem}
+.out{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:1rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem;line-height:1.6;white-space:pre-wrap;word-break:break-all;max-height:28rem;overflow:auto}
+.pathnote{background:var(--sun-soft);border-radius:12px;padding:1.2rem;font-size:.92rem;margin-top:1.4rem}
+.pathnote code{font-family:ui-monospace,Menlo,monospace;font-size:.86rem;background:var(--surface);padding:.1rem .35rem;border-radius:4px;word-break:break-all}
+
+/* loading / error */
+.load{padding:4rem 0;text-align:center;color:var(--fg-light);font-size:.95rem}
+.err{background:var(--sun-soft);border-radius:14px;padding:1.6rem;margin-top:2rem;font-size:.95rem}
+
+footer{padding-block:2.8rem;background:var(--surface-2);font-size:.9rem;color:var(--fg-mid);border-top:1px solid var(--line)}
+footer h4{font-size:.77rem;letter-spacing:.12em;color:var(--fg);margin-bottom:.9rem}
+footer ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.45rem}
+footer a{text-decoration:none;border-bottom:1px solid var(--line)}
+.fnote{margin-top:1.8rem;padding-top:1.4rem;border-top:1px solid var(--line);max-width:58ch;font-size:.87rem}
+html{scroll-padding-top:6rem}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.tscroll:focus-visible{outline-offset:2px}
+#app:focus{outline:none}
+.skip{position:fixed;left:-9999px;top:0;z-index:50;background:var(--ink);color:var(--ink-fg);font-family:var(--f-head);font-weight:700;font-size:.92rem;padding:.75rem 1.15rem;border-radius:0 0 10px 0;text-decoration:none}
+.skip:focus{left:0;top:env(safe-area-inset-top,0px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<a class="skip" id="skiplink" href="#app">본문으로 건너뛰기</a>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#home">인<i>아츠</i></a>
+    <a class="navlink" href="#home" data-nav="home">소개</a>
+    <a class="navlink" href="#artists" data-nav="artists">아티스트</a>
+    <a class="navlink" href="#records" data-nav="records">기록</a>
+    <a class="navlink" href="#sponsor" data-nav="sponsor">후원 안내</a>
+    <a class="navlink" href="#contact" data-nav="contact">문의</a>
+    <span class="badge" id="stagebadge">준비 단계</span>
+  </div>
+</nav>
+
+<main id="app"><div class="load">불러오는 중…</div></main>
+
+<footer>
+  <div class="wrap">
+    <h4>근거 자료</h4>
+    <ul id="sources"></ul>
+    <div class="fnote" id="fnote"></div>
+  </div>
+</footer>
+
+<script>
+const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const won = n => n.toLocaleString("ko-KR");
+const app = document.getElementById("app");
+let C = null;
+
+function hue(h, l1, l2){
+  return `background:radial-gradient(circle at 32% 32%, hsl(${h} 46% ${l1}%), hsl(${h} 42% ${l2}%))`;
+}
+
+/* ---------- views ---------- */
+
+function vHome(){
+  const s = C.site;
+  const demo = s.isDemo ? `<div class="demo-note">${E(s.demoNote)}</div>` : "";
+  return `
+  <header class="hero"><div class="hero-in">
+    ${demo}
+    <h1>장애예술인의 활동을 <em>기록하고</em>, 후원할 곳을 <em>찾아줍니다</em>.</h1>
+    <p class="one">${E(s.lede)}</p>
+    <div class="cta">
+      <a class="btn solid" href="#sponsor">기업·기관 담당자용 안내</a>
+      <a class="btn ghost" href="#artists">아티스트 보기</a>
+    </div>
+  </div></header>
+
+  <section class="page"><div class="wrap">
+    <div class="narrow">
+      <div class="kicker">어떻게 되나</div>
+      <h2 class="h2">세 단계입니다</h2>
+      <p class="lede">장애예술인의 가장 큰 문제는 활동이 흩어지는 것입니다. 해마다 다른 사업에 참여하고, 기록은 남지 않고, 다음 해에 보여줄 것이 없습니다.</p>
+    </div>
+    <div class="flow">
+      <div class="step"><div class="n">1</div><h3>기록합니다</h3><p>공연장과 작업실로 찾아가 촬영하고 편집합니다. 이동이 어려워 참여를 못 하는 경우가 많기 때문에 장비를 들고 갑니다.</p></div>
+      <div class="step"><div class="n">2</div><h3>쌓입니다</h3><p>한 사람에게 하나의 공간을 줍니다. 작품, 공연 영상, 활동 이력이 해를 넘겨 이어집니다.</p></div>
+      <div class="step"><div class="n">3</div><h3>연결합니다</h3><p>쌓인 기록을 후원이 필요한 기업·기관에 가져갑니다. 후원금은 예술인에게 바로 갑니다.</p></div>
+    </div>
+  </div></section>
+
+  <section class="page alt"><div class="wrap">
+    <div class="narrow">
+      <div class="kicker">누구를 위한 곳인가</div>
+      <h2 class="h2">양쪽이 서로를 못 찾고 있습니다</h2>
+    </div>
+    <div class="aud">
+      <div class="audbox a">
+        <div class="who">예술인과 단체에게</div>
+        <h3>활동이 자산으로 남습니다</h3>
+        <ul>
+          <li><span class="tick">✓</span><div><b>촬영과 편집은 저희가 합니다</b><small>비용을 받지 않습니다. 결과물은 아티스트도 함께 씁니다.</small></div></li>
+          <li><span class="tick">✓</span><div><b>후원할 기업을 찾아 연결합니다</b><small>기업과 1:1로 짝을 맺으면 국가가 후원금을 더 얹어줍니다.</small></div></li>
+          <li><span class="tick">✓</span><div><b>지원사업 신청 자료가 생깁니다</b><small>기록이 없어서 지원에서 밀리는 일이 줄어듭니다.</small></div></li>
+          <li><span class="tick">✓</span><div><b>지분도, 공동명의도 없습니다</b><small>콘텐츠 이용허락 계약만 맺습니다. 단체의 독립성은 그대로입니다.</small></div></li>
+        </ul>
+      </div>
+      <div class="audbox b">
+        <div class="who">기업과 기관에게</div>
+        <h3>해야 하는 일을 대신 설계합니다</h3>
+        <ul>
+          <li><span class="tick">✓</span><div><b>후원금이 두 배가 됩니다</b><small>국가 매칭으로 500만원이 최대 1,000만원이 되어 전달됩니다.</small></div></li>
+          <li><span class="tick">✓</span><div><b>법정 의무를 채울 수 있습니다</b><small>공공기관의 창작물 3% 우선구매, 국공립 공연장의 연 1회 개최 의무.</small></div></li>
+          <li><span class="tick">✓</span><div><b>쓸 수 있는 결과물을 드립니다</b><small>영상·사진·보도자료·성과 리포트를 그대로 넘깁니다.</small></div></li>
+          <li><span class="tick">✓</span><div><b>증빙까지 정리합니다</b><small>인력 구성과 금액을 제도 기준에 맞춰 서류로 만들어 드립니다.</small></div></li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="page"><div class="wrap">
+    <div class="narrow">
+      <div class="kicker">촬영 원칙</div>
+      <h2 class="h2">찍지 않는 것을 먼저 정합니다</h2>
+      <p class="sub">장애 당사자를 촬영하는 일은 일반 행사 촬영과 다릅니다. 다섯 가지를 사전에 합의합니다.</p>
+    </div>
+    <ol class="numlist" id="ethics"></ol>
+  </div></section>
+
+  <section class="page alt"><div class="wrap">
+    <div class="narrow">
+      <div class="kicker">지금 단계</div>
+      <h2 class="h2">아직 없는 것도 적어둡니다</h2>
+      <p class="sub">실적이 없는 단계에서 있는 척하면 신뢰를 잃습니다. 그래서 그대로 적습니다.</p>
+    </div>
+    <div class="status" id="stage"></div>
+  </div></section>`;
+}
+
+function vArtists(){
+  const cards = C.artists.map(a => `
+    <a class="card" href="#artist-${E(a.id)}">
+      <div class="art" style="${hue(a.hue,58,38)}">
+        ${a.isSample ? '<span class="sm">예시 · 실제 인물 아님</span>' : ""}
+        <span class="ph">작품 이미지 자리</span>
+      </div>
+      <div class="card-b">
+        <h3>${E(a.name)}</h3>
+        <div class="kind">${E(a.type)} · ${E(a.genre)} · ${E(a.region)}</div>
+        <div class="pills">${a.eligible.map((p,i)=>`<span class="pill${i===0?" on":""}">${E(p)}</span>`).join("")}</div>
+        <div class="more">자세히 보기 →</div>
+      </div>
+    </a>`).join("");
+  return `
+  <section class="page"><div class="wrap">
+    <div class="narrow">
+      <div class="kicker">아티스트 공간</div>
+      <h2 class="h2">한 사람에게 하나의 공간</h2>
+      <p class="lede">프로필, 작품, 공연 영상, 활동 이력이 한곳에 쌓입니다.</p>
+      <div class="samplenote" role="note"><b>아래 3팀은 예시입니다.</b> 구조를 보여주기 위해 만든 가상의 팀이며, 실제 인물이나 단체가 아닙니다. 참여 아티스트는 아직 섭외 전입니다.</div>
+    </div>
+    <div class="gal">${cards || '<p class="load">등록된 아티스트가 아직 없습니다.</p>'}</div>
+  </div></section>`;
+}
+
+function vArtist(id){
+  const a = C.artists.find(x => x.id === id);
+  if (!a) return `<section class="page"><div class="wrap"><a class="back" href="#artists">← 아티스트 목록</a><h2 class="h2">찾을 수 없습니다</h2></div></section>`;
+  return `
+  <section class="page"><div class="wrap">
+    <a class="back" href="#artists">← 아티스트 목록</a>
+    ${a.isSample ? '<div class="samplenote" role="note"><b>예시 자료입니다.</b> 이 아티스트는 구조를 보여주기 위해 만든 가상의 팀이며, 실제 인물이나 단체가 아닙니다.</div>' : ""}
+    <div class="dhead">
+      <div class="dart" style="${hue(a.hue,58,38)}">
+        ${a.isSample ? '<span class="sm">예시 · 실제 인물 아님</span>' : ""}
+        <span class="ph">작품 이미지 자리</span>
+      </div>
+      <div>
+        <h1>${E(a.name)}</h1>
+        <div class="kind">${E(a.type)} · ${E(a.genre)} · ${E(a.region)}</div>
+        <p class="sub">${E(a.summary)}</p>
+        <div class="ratio"><b>${E(a.ratio)}%</b><span>${E(a.members)}</span></div>
+        <div class="bar"><i style="width:${Math.max(0,Math.min(100,Number(a.ratio)||0))}%"></i></div>
+        <div class="pills" style="margin-top:1.2rem">${a.eligible.map(p=>`<span class="pill on">${E(p)}</span>`).join("")}</div>
+      </div>
+    </div>
+    <div class="cols2">
+      <div>
+        <h4>기본 정보</h4>
+        <ul class="kv">${a.specs.map(([k,v])=>`<li><span>${E(k)}</span><span>${E(v)}</span></li>`).join("")}</ul>
+      </div>
+      <div>
+        <h4>쌓인 활동 기록</h4>
+        <ul class="tl">${a.timeline.map(([d,t])=>`<li><time>${E(d)}</time><span>${E(t)}</span></li>`).join("")}</ul>
+      </div>
+    </div>
+    <div class="dsec">
+      <h4>후원하면 어떤 제도에 해당하나</h4>
+      <div class="notebox">${E(a.note)}</div>
+      <div class="cta"><a class="btn solid" href="#contact">이 아티스트 후원 문의</a><a class="btn ghost" href="#sponsor">제도 안내 보기</a></div>
+    </div>
+  </div></section>`;
+}
+
+function vRecords(){
+  const rows = C.records.map(r => `
+    <li>
+      <time>${E(r.date)}</time>
+      <div class="who2">${E(r.artist)}</div>
+      <div class="what"><b>${E(r.title)}<span class="k">${E(r.kind)}</span></b><small>${E(r.detail)}</small></div>
+    </li>`).join("");
+  const del = C.deliverables.map(([a,b,c]) => `<tr><td><b>${E(a)}</b></td><td>${E(b)}</td><td><small>${E(c)}</small></td></tr>`).join("");
+  return `
+  <section class="page"><div class="wrap">
+    <div class="narrow">
+      <div class="kicker">기록</div>
+      <h2 class="h2">등록하는 곳이 아니라 만드는 곳</h2>
+      <p class="lede">장애예술인 창작물을 등록하고 검색하는 공공 플랫폼은 이미 있습니다. 거기서 안 되는 것은 만들어주는 일입니다.</p>
+      <div class="samplenote" role="note"><b>아래 기록은 예시입니다.</b> 실제로 촬영한 기록이 아니며, 첫 촬영을 마치면 실제 기록으로 바뀝니다.</div>
+    </div>
+    <ul class="rec">${rows || '<li><div class="what"><b>기록이 아직 없습니다</b><small>첫 촬영이 끝나면 여기에 쌓입니다.</small></div></li>'}</ul>
+  </div></section>
+
+  <section class="page alt"><div class="wrap">
+    <div class="narrow">
+      <div class="kicker">결과물</div>
+      <h2 class="h2">무엇이 나오나</h2>
+      <p class="sub">후원사가 그대로 쓸 수 있는 형태로 넘깁니다.</p>
+    </div>
+    <div class="tscroll" role="region" tabindex="0" aria-label="결과물 표 — 좌우로 넘겨 볼 수 있습니다"><table>
+      <thead><tr><th>결과물</th><th>형태</th><th>쓰이는 곳</th></tr></thead>
+      <tbody>${del}</tbody>
+    </table></div>
+  </div></section>`;
+}
+
+function vSponsor(){
+  const rows = C.programs.map(p => `
+    <tr>
+      <td><b>${E(p.name)}</b><small>${E(p.label)}${p.duty ? ' <span class="dutytag">법정 의무</span>' : ""}</small></td>
+      <td class="fig">${E(p.figure)}<small style="font-weight:400;color:var(--fg-mid);font-family:var(--f-body);font-size:.8rem">${E(p.figureNote)}</small></td>
+      <td>${E(p.body)}<small style="margin-top:.5rem">출처 — ${E(p.source)}</small></td>
+    </tr>`).join("");
+  return `
+  <section class="page"><div class="wrap">
+    <div class="narrow">
+      <div class="kicker">기업·기관 담당자용</div>
+      <h2 class="h2">500만원이 1,000만원이 됩니다</h2>
+      <p class="lede">기업과 예술단체가 1:1로 짝을 맺어 신청하면 기업이 낸 후원금만큼 국가가 추가로 지원합니다. 최대 100%까지입니다.</p>
+    </div>
+
+    <div class="money">
+      <div class="money-top">
+        <div class="eq">기업 500만원 <small>＋</small> 국가 500만원 <small>＝</small> 1,000만원</div>
+        <p>중소·중견기업 최소 500만원, 대기업 최소 1,000만원부터. 한 기업이 최대 두 단체를 후원할 수 있습니다.</p>
+      </div>
+      <div class="money-body">
+        <div class="mb">
+          <label for="size">기업 구분</label>
+          <div class="seg" id="size" role="group" aria-label="기업 구분">
+            <button type="button" id="btn-sme" aria-pressed="true">중소·중견기업</button>
+            <button type="button" id="btn-large" aria-pressed="false">대기업</button>
+          </div>
+          <label for="amount">연간 후원금</label>
+          <div class="amt" id="amt-label">500만원</div>
+          <input type="range" id="amount" min="500" max="5000" step="100" value="500">
+          <p class="hint">최소 신청 금액 <span id="min-text">500만원</span></p>
+        </div>
+        <div class="mb">
+          <div class="row"><span>기업이 내는 돈</span><b id="o-company">5,000,000원</b></div>
+          <div class="row"><span>국가가 더하는 돈 (최대)</span><b id="o-match">5,000,000원</b></div>
+          <div class="row"><span>촬영·편집·기록</span><b>포함</b></div>
+          <div class="total"><span>예술인에게 전달 (최대)</span><b id="o-total">10,000,000원</b></div>
+          <p class="hint">실제 매칭률은 심사와 예산에 따라 달라집니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="narrow" style="margin-top:3.4rem">
+      <h2 class="h2" style="font-size:clamp(1.3rem,3vw,1.7rem)">돌아가고 있는 제도 네 가지</h2>
+      <p class="sub">그중 둘은 법으로 정해진 의무입니다.</p>
+    </div>
+    <div class="tscroll" role="region" tabindex="0" aria-label="기업·기관 제도 표 — 좌우로 넘겨 볼 수 있습니다"><table>
+      <thead><tr><th>제도</th><th>규모</th><th>내용</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>
+  </div></section>
+
+  <section class="page alt"><div class="wrap">
+    <div class="narrow">
+      <div class="kicker">돈의 흐름</div>
+      <h2 class="h2">후원금은 저희 통장을 거치지 않습니다</h2>
+      <p class="sub">후원을 다루는 일에서 가장 먼저 의심받는 것은 돈입니다. 그래서 먼저 밝힙니다.</p>
+    </div>
+    <div class="tscroll" role="region" tabindex="0" aria-label="후원금 흐름 표 — 좌우로 넘겨 볼 수 있습니다"><table>
+      <thead><tr><th>돈</th><th>가는 곳</th><th>저희가 보유하는가</th></tr></thead>
+      <tbody>
+        <tr><td><b>후원금</b></td><td>비영리단체 또는 예술인·단체에게 직접</td><td><b style="color:var(--ink)">아니오</b></td></tr>
+        <tr><td><b>국가 매칭금</b></td><td>공모 지침에 따라 집행</td><td>아니오</td></tr>
+        <tr><td><b>제작비</b></td><td>저희 (영리법인)</td><td>예 — 별도 계약</td></tr>
+      </tbody>
+    </table></div>
+    <p class="sub" style="margin-top:1.6rem">촬영·편집·운영을 맡고 <b>제작비만</b> 별도 계약으로 받습니다. 사업 종료 후 지출 내역을 영수 단위로 정리해 제시합니다. 이 사업은 장애인 고용부담금을 줄이지 않습니다.</p>
+  </div></section>`;
+}
+
+function vContact(){
+  const c = C.site.contact;
+  const rows = [
+    ["단체·법인", c.org, false],
+    ["담당", c.person, false],
+    ["연락처", c.phone, true],
+    ["이메일", c.email, true],
+    ["활동 지역", c.base, false]
+  ].filter(([,v]) => v && String(v).trim()).map(([l,v,cp]) => `
+    <div class="crow">
+      <div class="cl">${E(l)}</div>
+      <div class="cv">${E(v)}</div>
+      ${cp ? `<button class="copy" data-copy="${E(v)}">복사</button>` : "<span></span>"}
+    </div>`).join("");
+  const ep = String(c.formEndpoint || "").trim();
+  const form = ep ? `
+      <form class="ask" action="${E(ep)}" method="POST">
+        <h3 class="askh">문의 남기기</h3>
+        <p class="asklede">전화번호는 공개하지 않습니다. 남겨 주시면 이메일로 회신드립니다.</p>
+        <input type="hidden" name="subject" value="인아츠 홈페이지 문의">
+        <label for="f-name">이름 <span class="req" aria-hidden="true">*</span></label>
+        <input type="text" id="f-name" name="name" required autocomplete="name">
+        <label for="f-org">소속 <span class="opt">— 없으면 비워 두셔도 됩니다</span></label>
+        <input type="text" id="f-org" name="company" autocomplete="organization">
+        <label for="f-email">회신받을 이메일 <span class="req" aria-hidden="true">*</span></label>
+        <input type="email" id="f-email" name="email" required autocomplete="email" aria-describedby="f-email-h">
+        <p class="fhint" id="f-email-h">이 주소로만 회신합니다.</p>
+        <label for="f-who">어느 쪽이신가요</label>
+        <select id="f-who" name="구분">
+          <option>예술인 · 예술단체</option>
+          <option>기업 · 기관</option>
+          <option>그 밖에</option>
+        </select>
+        <label for="f-msg">문의 내용 <span class="req" aria-hidden="true">*</span></label>
+        <textarea id="f-msg" name="message" required aria-describedby="f-msg-h"></textarea>
+        <p class="fhint" id="f-msg-h">${E(c.privacyNote || "")}</p>
+        <button class="btn solid" type="submit">보내기</button>
+      </form>` : `
+      <div class="notebox" role="note"><b>문의 폼을 아직 연결하지 않았습니다.</b> 연결 전까지는 아래 연락처로 주시면 됩니다.</div>`;
+  return `
+  <section class="page"><div class="wrap">
+    <div class="narrow">
+      <div class="kicker">문의</div>
+      <h2 class="h2">연락 주시면 찾아갑니다</h2>
+      <p class="lede">예술인·단체, 기업·기관 어느 쪽이든 괜찮습니다. 30분만 내어 주시면 설명드리겠습니다.</p>
+      ${form}
+      <div class="ctable">${rows}</div>
+      <div class="cols2" style="margin-top:3rem">
+        <div>
+          <h4>예술인·단체라면</h4>
+          <p class="sub" style="max-width:none">공연이나 작품 활동을 기록해 드립니다. 촬영·편집 비용은 받지 않습니다. 대신 그 결과물을 이 사이트와 후원 제안에 쓰게 해주시면 됩니다. 지분이나 공동명의는 없고, 콘텐츠 이용허락 계약만 맺습니다.</p>
+        </div>
+        <div>
+          <h4>기업·기관이라면</h4>
+          <p class="sub" style="max-width:none">참여 가능한 단체 후보, 일정표, 예산안, 계약서 초안을 가지고 찾아갑니다. 어떤 팀을 후원할지는 함께 고릅니다. 먼저 <a href="#sponsor">후원 안내</a>를 보시면 제도와 금액 구조를 확인하실 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </div></section>`;
+}
+
+function vManage(){
+  return `
+  <section class="page"><div class="wrap">
+    <div class="narrow">
+      <div class="kicker">관리 도구</div>
+      <h2 class="h2">아티스트 추가하기</h2>
+      <p class="lede">아래를 채우고 <b>JSON 복사</b>를 누르면, 붙여넣을 코드가 만들어집니다. 그걸 데이터 파일의 artists 목록에 추가하면 사이트에 올라갑니다.</p>
+    </div>
+    <div class="pathnote">
+      붙여넣을 파일 — <code>P8_장애예술플랫폼/data/content.json</code> 안의 <code>"artists"</code> 목록.
+      기존 항목 뒤에 쉼표를 붙이고 그 다음에 붙여넣으시면 됩니다.
+    </div>
+    <div class="mgwrap">
+      <div>
+        <label for="m-id">아이디 (영문·숫자, 주소에 쓰입니다)</label>
+        <input type="text" id="m-id" placeholder="onsori">
+        <label for="m-name">이름</label>
+        <input type="text" id="m-name" placeholder="온소리 앙상블">
+        <label for="m-type">구분</label>
+        <select id="m-type"><option>단체</option><option>개인</option></select>
+        <label for="m-genre">장르</label>
+        <input type="text" id="m-genre" placeholder="퓨전국악">
+        <label for="m-region">지역</label>
+        <input type="text" id="m-region" value="부산">
+        <label for="m-summary">소개 (두세 문장)</label>
+        <textarea id="m-summary" placeholder="어떤 작업을 하는 팀인지"></textarea>
+        <label for="m-members">구성</label>
+        <input type="text" id="m-members" placeholder="단원 9명 중 장애예술인 4명">
+        <label for="m-ratio">장애예술인 비율 (%)</label>
+        <input type="number" id="m-ratio" min="0" max="100" value="33">
+        <label for="m-hue">색 (0–360)</label>
+        <input type="number" id="m-hue" min="0" max="360" value="258">
+        <label for="m-sample">실제 아티스트인가요?</label>
+        <select id="m-sample"><option value="true">아니오 — 샘플입니다</option><option value="false">예 — 실제 아티스트입니다</option></select>
+        <label for="m-note">후원 시 해당 제도 설명</label>
+        <textarea id="m-note" placeholder="우선구매 기준 충족 여부 등"></textarea>
+        <button class="btn solid" id="m-make" type="button">JSON 만들기</button>
+      </div>
+      <div>
+        <h4 style="font-size:.8rem;letter-spacing:.1em;color:var(--fg-light);margin-bottom:1rem">붙여넣을 코드</h4>
+        <div class="out" id="m-out">왼쪽을 채우고 «JSON 만들기»를 누르세요.</div>
+        <button class="copy" id="m-copy" type="button" style="margin-top:1rem;padding:.6rem 1rem">JSON 복사</button>
+        <p class="hint">기본 정보(편성·공연 길이 등)와 활동 이력은 파일에서 직접 채우시거나 저에게 말씀하시면 넣어드립니다.</p>
+      </div>
+    </div>
+  </div></section>`;
+}
+
+/* ---------- routing ---------- */
+
+const BASE_TITLE = "인아츠 — 장애예술인의 활동을 기록하고, 후원할 곳을 찾아줍니다";
+const PAGE_TITLE = { artists:"아티스트", records:"기록", sponsor:"후원 안내", contact:"문의", manage:"관리 도구" };
+let booted = false;
+
+function setTitle(h){
+  let t = BASE_TITLE;
+  if (h.startsWith("artist-")) {
+    const a = (C.artists || []).find(x => x.id === h.slice(7));
+    t = (a ? a.name : "찾을 수 없습니다") + " — 인아츠";
+  } else if (PAGE_TITLE[h]) {
+    t = PAGE_TITLE[h] + " — 인아츠";
+  }
+  document.title = t;
+}
+
+/* 가로로 넘겨야 하는 표를 키보드로 움직인다. 브라우저 기본 동작에 기대지 않는다 */
+function wireScrollRegions(){
+  app.querySelectorAll(".tscroll").forEach(el => {
+    el.addEventListener("keydown", ev => {
+      if (el.scrollWidth <= el.clientWidth) return;
+      const step = Math.max(48, Math.round(el.clientWidth * 0.3));
+      if (ev.key === "ArrowRight") el.scrollLeft += step;
+      else if (ev.key === "ArrowLeft") el.scrollLeft -= step;
+      else if (ev.key === "End") el.scrollLeft = el.scrollWidth;
+      else if (ev.key === "Home") el.scrollLeft = 0;
+      else return;
+      ev.preventDefault();
+    });
+  });
+}
+
+/* 스티키 네비 높이만큼 초점 스크롤 여유를 둔다 (줄바꿈되면 높이가 변한다) */
+function fitNav(){
+  const n = document.querySelector("nav");
+  if (n) document.documentElement.style.scrollPaddingTop = (n.offsetHeight + 12) + "px";
+}
+
+function route(){
+  if (!C) return;
+  const h = (location.hash || "#home").slice(1);
+  let html;
+  if (h.startsWith("artist-")) html = vArtist(h.slice(7));
+  else if (h === "artists") html = vArtists();
+  else if (h === "records") html = vRecords();
+  else if (h === "sponsor") html = vSponsor();
+  else if (h === "contact") html = vContact();
+  else if (h === "manage") html = vManage();
+  else html = vHome();
+
+  app.innerHTML = html;
+  const navKey = h.startsWith("artist-") ? "artists" : (["artists","records","sponsor","contact"].includes(h) ? h : "home");
+  document.querySelectorAll("[data-nav]").forEach(el => el.classList.toggle("on", el.dataset.nav === navKey));
+  setTitle(h);
+  window.scrollTo(0, 0);
+  wireScrollRegions();
+  if (booted) { app.setAttribute("tabindex", "-1"); app.focus({ preventScroll: true }); }
+  booted = true;
+
+  if (navKey === "home") { fillEthics(); fillStage(); }
+  if (h === "sponsor") wireCalc();
+  if (h === "contact") wireCopy();
+  if (h === "manage") wireManage();
+}
+
+function fillEthics(){
+  const el = document.getElementById("ethics");
+  if (el) el.innerHTML = C.ethics.map(t => `<li><span>${E(t)}</span></li>`).join("");
+}
+function fillStage(){
+  const el = document.getElementById("stage");
+  if (!el) return;
+  const s = C.stage;
+  el.innerHTML = `
+    <div class="sbox yes"><div class="lbl">있습니다</div><ul>${s.have.map(t=>`<li>${E(t)}</li>`).join("")}</ul></div>
+    <div class="sbox no"><div class="lbl">아직 없습니다</div><ul>${s.notYet.map(t=>`<li>${E(t)}</li>`).join("")}</ul></div>
+    <div class="sbox yes"><div class="lbl">순서</div><ul>${s.order.map(([a,b])=>`<li><b>${E(a)}</b> — ${E(b)}</li>`).join("")}</ul></div>`;
+}
+
+/* ---------- calculator ---------- */
+
+function wireCalc(){
+  const rng = document.getElementById("amount");
+  const sme = document.getElementById("btn-sme");
+  const lg = document.getElementById("btn-large");
+  if (!rng || !sme || !lg) return;
+  let large = false;
+  const render = () => {
+    const man = Number(rng.value), w = man * 10000;
+    document.getElementById("amt-label").textContent = won(man) + "만원";
+    document.getElementById("o-company").textContent = won(w) + "원";
+    document.getElementById("o-match").textContent = won(w) + "원";
+    document.getElementById("o-total").textContent = won(w * 2) + "원";
+  };
+  const setSize = v => {
+    large = v;
+    sme.setAttribute("aria-pressed", String(!v));
+    lg.setAttribute("aria-pressed", String(v));
+    const min = v ? 1000 : 500;
+    rng.min = String(min);
+    if (Number(rng.value) < min) rng.value = String(min);
+    document.getElementById("min-text").textContent = won(min) + "만원";
+    render();
+  };
+  sme.addEventListener("click", () => setSize(false));
+  lg.addEventListener("click", () => setSize(true));
+  rng.addEventListener("input", render);
+  setSize(false);
+}
+
+/* ---------- copy buttons ---------- */
+
+function copyText(btn, text){
+  const done = ok => { const o = btn.textContent; btn.textContent = ok ? "복사됨" : "선택하세요"; setTimeout(() => { btn.textContent = o; }, 1600); };
+  try {
+    navigator.clipboard.writeText(text).then(() => done(true)).catch(() => done(false));
+  } catch (e) { done(false); }
+}
+function wireCopy(){
+  document.querySelectorAll("[data-copy]").forEach(b => {
+    b.addEventListener("click", () => copyText(b, b.dataset.copy));
+  });
+}
+
+/* ---------- manage tool ---------- */
+
+function wireManage(){
+  const out = document.getElementById("m-out");
+  const mk = document.getElementById("m-make");
+  const cp = document.getElementById("m-copy");
+  if (!out || !mk) return;
+  const val = id => (document.getElementById(id).value || "").trim();
+  const build = () => {
+    const obj = {
+      id: val("m-id") || "new-artist",
+      name: val("m-name") || "이름",
+      type: val("m-type"),
+      genre: val("m-genre"),
+      region: val("m-region"),
+      isSample: val("m-sample") === "true",
+      hue: Number(val("m-hue")) || 258,
+      summary: val("m-summary"),
+      members: val("m-members"),
+      ratio: Number(val("m-ratio")) || 0,
+      specs: [["편성", ""], ["공연 길이", ""], ["이동 범위", ""], ["접근성", ""]],
+      eligible: ["공연 우선구매"],
+      note: val("m-note"),
+      timeline: [["2026.00", "활동 내용"]]
+    };
+    return JSON.stringify(obj, null, 2);
+  };
+  mk.addEventListener("click", () => { out.textContent = build(); });
+  cp.addEventListener("click", () => copyText(cp, out.textContent));
+}
+
+/* ---------- footer ---------- */
+
+function fillFooter(){
+  document.getElementById("sources").innerHTML =
+    C.sources.map(([t, u]) => `<li><a href="${E(u)}" target="_blank" rel="noopener">${E(t)}</a></li>`).join("");
+  document.getElementById("fnote").innerHTML =
+    `<p><b>${E(C.site.name)}</b>는 상표 출원을 준비 중인 이름입니다. 샘플로 표시된 아티스트와 기록은 구조를 보여주기 위한 예시이고, 제도와 숫자는 위 공개 자료에서 가져왔습니다.</p>`;
+}
+
+/* ---------- boot ---------- */
+
+fetch("data/content.json", { cache: "no-store" })
+  .then(r => { if (!r.ok) throw new Error("status " + r.status); return r.json(); })
+  .then(data => {
+    C = data;
+    document.getElementById("stagebadge").textContent = C.site.isDemo ? "준비 단계" : C.site.base || "";
+    fillFooter();
+    route();
+  })
+  .catch(() => {
+    app.innerHTML = `<section class="page"><div class="wrap"><div class="err">
+      <b>내용을 불러오지 못했습니다.</b><br>
+      <code>data/content.json</code> 파일이 이 페이지와 같은 위치에 있어야 합니다.
+      파일을 열어보시고 쉼표나 괄호가 빠지지 않았는지 확인해 주세요.
+    </div></div></section>`;
+  });
+
+window.addEventListener("hashchange", route);
+window.addEventListener("resize", fitNav);
+window.addEventListener("load", fitNav);
+fitNav();
+
+document.getElementById("skiplink").addEventListener("click", e => {
+  e.preventDefault();
+  app.setAttribute("tabindex", "-1");
+  app.focus();
+});
+</script>
+</html>
