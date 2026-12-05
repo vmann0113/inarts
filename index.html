@@ -81,6 +81,8 @@ nav .wrap{display:flex;align-items:center;gap:1.2rem;padding-block:.95rem;flex-w
 .step::after{content:"→";position:absolute;right:-1rem;top:50%;transform:translateY(-50%);color:var(--fg-light);z-index:2}
 .step:last-child::after{display:none}
 @media (max-width:760px){.flow{grid-template-columns:1fr;gap:.85rem}.step::after{content:"↓";right:auto;left:2.3rem;top:auto;bottom:-.9rem;transform:none}}
+/* 장식용 화살표는 눈에만 보이고 읽히지 않게 한다. 대체텍스트 문법을 모르는 브라우저는 그냥 화살표가 보인다 */
+@supports (content:"x" / ""){.step::after{content:"→" / ""}@media (max-width:760px){.step::after{content:"↓" / ""}}}
 
 /* audience */
 .aud{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1.2rem;margin-top:2.6rem}
@@ -127,7 +129,7 @@ nav .wrap{display:flex;align-items:center;gap:1.2rem;padding-block:.95rem;flex-w
 .bar{height:.4rem;background:var(--line);border-radius:99px;margin-top:.5rem;overflow:hidden;max-width:20rem}
 .bar i{display:block;height:100%;background:var(--ink);border-radius:99px}
 .dsec{margin-top:3rem}
-.dsec h4{font-size:.8rem;letter-spacing:.1em;color:var(--fg-light);margin-bottom:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+.dsec h4,.dsech{font-size:.8rem;letter-spacing:.1em;color:var(--fg-light);margin-bottom:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
 .kv{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.55rem;font-size:.94rem}
 .kv li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dotted var(--line);padding-bottom:.45rem}
 .kv li span:last-child{color:var(--fg-mid);text-align:right}
@@ -157,12 +159,15 @@ tr:last-child td{border-bottom:0}
 .mb{padding:1.7rem;min-width:0}
 .mb+.mb{border-left:1px solid var(--line)}
 @media (max-width:760px){.mb+.mb{border-left:0;border-top:1px solid var(--line)}}
-label{display:block;font-size:.86rem;font-weight:500;margin-bottom:.5rem}
+label,.flabel{display:block;font-size:.86rem;font-weight:500;margin-bottom:.5rem}
+/* 화면에는 안 보이고 보조기기만 읽는 글 */
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.ch2{font-size:1rem}
 .seg{display:flex;border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;margin-bottom:1.5rem}
 .seg button{flex:1;padding:.68rem .4rem;background:var(--surface);border:0;font:inherit;font-size:.9rem;color:var(--fg-mid);cursor:pointer}
 .seg button+button{border-left:1px solid var(--line-strong)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--ink-fg);font-weight:500}
-input[type=range]{width:100%;accent-color:var(--ink)}
+input[type=range]{width:100%;height:24px;accent-color:var(--ink)}
 input[type=text],input[type=number],textarea,select{width:100%;padding:.6rem .7rem;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--fg);font:inherit;font-size:.93rem;margin-bottom:1rem}
 textarea{min-height:5rem;resize:vertical;line-height:1.6}
 .ask{margin-top:2.8rem;max-width:34rem}
@@ -202,6 +207,7 @@ textarea{min-height:5rem;resize:vertical;line-height:1.6}
 .sbox ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.48rem;font-size:.91rem;color:var(--fg-mid)}
 .sbox.yes li::before{content:"● ";color:var(--ink);font-size:.68em}
 .sbox.no li::before{content:"○ ";color:var(--fg-light);font-size:.68em}
+@supports (content:"x" / ""){.sbox.yes li::before{content:"● " / ""}.sbox.no li::before{content:"○ " / ""}}
 
 /* contact */
 .ctable{margin-top:2rem;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
@@ -224,7 +230,7 @@ textarea{min-height:5rem;resize:vertical;line-height:1.6}
 .err{background:var(--sun-soft);border-radius:14px;padding:1.6rem;margin-top:2rem;font-size:.95rem}
 
 footer{padding-block:2.8rem;background:var(--surface-2);font-size:.9rem;color:var(--fg-mid);border-top:1px solid var(--line)}
-footer h4{font-size:.77rem;letter-spacing:.12em;color:var(--fg);margin-bottom:.9rem}
+footer h4,footer .fh{font-size:.77rem;letter-spacing:.12em;color:var(--fg);margin-bottom:.9rem}
 footer ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.45rem}
 footer a{text-decoration:none;border-bottom:1px solid var(--line)}
 .fnote{margin-top:1.8rem;padding-top:1.4rem;border-top:1px solid var(--line);max-width:58ch;font-size:.87rem}
@@ -251,11 +257,18 @@ html{scroll-padding-top:6rem}
   </div>
 </nav>
 
+<noscript>
+  <section class="page"><div class="wrap"><div class="err">
+    <b>자바스크립트가 꺼져 있습니다.</b><br>
+    이 사이트는 내용을 자바스크립트로 불러옵니다. 브라우저 설정에서 자바스크립트를 켜 주시면 내용이 보입니다.
+  </div></div></section>
+</noscript>
+
 <main id="app"><div class="load">불러오는 중…</div></main>
 
 <footer>
   <div class="wrap">
-    <h4>근거 자료</h4>
+    <h2 class="fh">근거 자료</h2>
     <ul id="sources"></ul>
     <div class="fnote" id="fnote"></div>
   </div>
@@ -350,23 +363,23 @@ function vHome(){
 
 function vArtists(){
   const cards = C.artists.map(a => `
-    <a class="card" href="#artist-${E(a.id)}">
+    <a class="card" href="#artist-${E(a.id)}" aria-label="${E(a.name)} — ${E(a.type)} · ${E(a.genre)} · ${E(a.region)} · 자세히 보기">
       <div class="art" style="${hue(a.hue,58,38)}">
         ${a.isSample ? '<span class="sm">예시 · 실제 인물 아님</span>' : ""}
-        <span class="ph">작품 이미지 자리</span>
+        <span class="ph" aria-hidden="true">작품 이미지 자리</span>
       </div>
       <div class="card-b">
         <h3>${E(a.name)}</h3>
         <div class="kind">${E(a.type)} · ${E(a.genre)} · ${E(a.region)}</div>
         <div class="pills">${a.eligible.map((p,i)=>`<span class="pill${i===0?" on":""}">${E(p)}</span>`).join("")}</div>
-        <div class="more">자세히 보기 →</div>
+        <div class="more" aria-hidden="true">자세히 보기 →</div>
       </div>
     </a>`).join("");
   return `
   <section class="page"><div class="wrap">
     <div class="narrow">
       <div class="kicker">아티스트 공간</div>
-      <h2 class="h2">한 사람에게 하나의 공간</h2>
+      <h1 class="h2">한 사람에게 하나의 공간</h1>
       <p class="lede">프로필, 작품, 공연 영상, 활동 이력이 한곳에 쌓입니다.</p>
       <div class="samplenote" role="note"><b>아래 3팀은 예시입니다.</b> 구조를 보여주기 위해 만든 가상의 팀이며, 실제 인물이나 단체가 아닙니다. 참여 아티스트는 아직 섭외 전입니다.</div>
     </div>
@@ -376,15 +389,15 @@ function vArtists(){
 
 function vArtist(id){
   const a = C.artists.find(x => x.id === id);
-  if (!a) return `<section class="page"><div class="wrap"><a class="back" href="#artists">← 아티스트 목록</a><h2 class="h2">찾을 수 없습니다</h2></div></section>`;
+  if (!a) return `<section class="page"><div class="wrap"><a class="back" href="#artists"><span aria-hidden="true">←</span> 아티스트 목록</a><h1 class="h2">찾을 수 없습니다</h1></div></section>`;
   return `
   <section class="page"><div class="wrap">
-    <a class="back" href="#artists">← 아티스트 목록</a>
+    <a class="back" href="#artists"><span aria-hidden="true">←</span> 아티스트 목록</a>
     ${a.isSample ? '<div class="samplenote" role="note"><b>예시 자료입니다.</b> 이 아티스트는 구조를 보여주기 위해 만든 가상의 팀이며, 실제 인물이나 단체가 아닙니다.</div>' : ""}
     <div class="dhead">
       <div class="dart" style="${hue(a.hue,58,38)}">
         ${a.isSample ? '<span class="sm">예시 · 실제 인물 아님</span>' : ""}
-        <span class="ph">작품 이미지 자리</span>
+        <span class="ph" aria-hidden="true">작품 이미지 자리</span>
       </div>
       <div>
         <h1>${E(a.name)}</h1>
@@ -397,16 +410,16 @@ function vArtist(id){
     </div>
     <div class="cols2">
       <div>
-        <h4>기본 정보</h4>
+        <h2 class="ch2">기본 정보</h2>
         <ul class="kv">${a.specs.map(([k,v])=>`<li><span>${E(k)}</span><span>${E(v)}</span></li>`).join("")}</ul>
       </div>
       <div>
-        <h4>쌓인 활동 기록</h4>
+        <h2 class="ch2">쌓인 활동 기록</h2>
         <ul class="tl">${a.timeline.map(([d,t])=>`<li><time>${E(d)}</time><span>${E(t)}</span></li>`).join("")}</ul>
       </div>
     </div>
     <div class="dsec">
-      <h4>후원하면 어떤 제도에 해당하나</h4>
+      <h2 class="dsech">후원하면 어떤 제도에 해당하나</h2>
       <div class="notebox">${E(a.note)}</div>
       <div class="cta"><a class="btn solid" href="#contact">이 아티스트 후원 문의</a><a class="btn ghost" href="#sponsor">제도 안내 보기</a></div>
     </div>
@@ -425,7 +438,7 @@ function vRecords(){
   <section class="page"><div class="wrap">
     <div class="narrow">
       <div class="kicker">기록</div>
-      <h2 class="h2">등록하는 곳이 아니라 만드는 곳</h2>
+      <h1 class="h2">등록하는 곳이 아니라 만드는 곳</h1>
       <p class="lede">장애예술인 창작물을 등록하고 검색하는 공공 플랫폼은 이미 있습니다. 거기서 안 되는 것은 만들어주는 일입니다.</p>
       <div class="samplenote" role="note"><b>아래 기록은 예시입니다.</b> 실제로 촬영한 기록이 아니며, 첫 촬영을 마치면 실제 기록으로 바뀝니다.</div>
     </div>
@@ -439,7 +452,8 @@ function vRecords(){
       <p class="sub">후원사가 그대로 쓸 수 있는 형태로 넘깁니다.</p>
     </div>
     <div class="tscroll" role="region" tabindex="0" aria-label="결과물 표 — 좌우로 넘겨 볼 수 있습니다"><table>
-      <thead><tr><th>결과물</th><th>형태</th><th>쓰이는 곳</th></tr></thead>
+      <caption class="vh">결과물 표 — 결과물, 형태, 쓰이는 곳</caption>
+      <thead><tr><th scope="col">결과물</th><th scope="col">형태</th><th scope="col">쓰이는 곳</th></tr></thead>
       <tbody>${del}</tbody>
     </table></div>
   </div></section>`;
@@ -456,7 +470,7 @@ function vSponsor(){
   <section class="page"><div class="wrap">
     <div class="narrow">
       <div class="kicker">기업·기관 담당자용</div>
-      <h2 class="h2">500만원이 1,000만원이 됩니다</h2>
+      <h1 class="h2">500만원이 1,000만원이 됩니다</h1>
       <p class="lede">기업과 예술단체가 1:1로 짝을 맺어 신청하면 기업이 낸 후원금만큼 국가가 추가로 지원합니다. 최대 100%까지입니다.</p>
     </div>
 
@@ -467,8 +481,8 @@ function vSponsor(){
       </div>
       <div class="money-body">
         <div class="mb">
-          <label for="size">기업 구분</label>
-          <div class="seg" id="size" role="group" aria-label="기업 구분">
+          <div class="flabel" id="size-label">기업 구분</div>
+          <div class="seg" role="group" aria-labelledby="size-label">
             <button type="button" id="btn-sme" aria-pressed="true">중소·중견기업</button>
             <button type="button" id="btn-large" aria-pressed="false">대기업</button>
           </div>
@@ -483,6 +497,7 @@ function vSponsor(){
           <div class="row"><span>촬영·편집·기록</span><b>포함</b></div>
           <div class="total"><span>예술인에게 전달 (최대)</span><b id="o-total">10,000,000원</b></div>
           <p class="hint">실제 매칭률은 심사와 예산에 따라 달라집니다.</p>
+          <p class="vh" id="calc-live" aria-live="polite"></p>
         </div>
       </div>
     </div>
@@ -492,7 +507,8 @@ function vSponsor(){
       <p class="sub">그중 둘은 법으로 정해진 의무입니다.</p>
     </div>
     <div class="tscroll" role="region" tabindex="0" aria-label="기업·기관 제도 표 — 좌우로 넘겨 볼 수 있습니다"><table>
-      <thead><tr><th>제도</th><th>규모</th><th>내용</th></tr></thead>
+      <caption class="vh">기업·기관 제도 표 — 제도, 규모, 내용</caption>
+      <thead><tr><th scope="col">제도</th><th scope="col">규모</th><th scope="col">내용</th></tr></thead>
       <tbody>${rows}</tbody>
     </table></div>
   </div></section>
@@ -504,7 +520,8 @@ function vSponsor(){
       <p class="sub">후원을 다루는 일에서 가장 먼저 의심받는 것은 돈입니다. 그래서 먼저 밝힙니다.</p>
     </div>
     <div class="tscroll" role="region" tabindex="0" aria-label="후원금 흐름 표 — 좌우로 넘겨 볼 수 있습니다"><table>
-      <thead><tr><th>돈</th><th>가는 곳</th><th>저희가 보유하는가</th></tr></thead>
+      <caption class="vh">후원금 흐름 표 — 돈, 가는 곳, 저희가 보유하는가</caption>
+      <thead><tr><th scope="col">돈</th><th scope="col">가는 곳</th><th scope="col">저희가 보유하는가</th></tr></thead>
       <tbody>
         <tr><td><b>후원금</b></td><td>비영리단체 또는 예술인·단체에게 직접</td><td><b style="color:var(--ink)">아니오</b></td></tr>
         <tr><td><b>국가 매칭금</b></td><td>공모 지침에 따라 집행</td><td>아니오</td></tr>
@@ -527,7 +544,7 @@ function vContact(){
     <div class="crow">
       <div class="cl">${E(l)}</div>
       <div class="cv">${E(v)}</div>
-      ${cp ? `<button class="copy" data-copy="${E(v)}">복사</button>` : "<span></span>"}
+      ${cp ? `<button class="copy" type="button" data-copy="${E(v)}" aria-label="${E(l)} 복사">복사</button>` : "<span></span>"}
     </div>`).join("");
   const ep = String(c.formEndpoint || "").trim();
   const form = ep ? `
@@ -558,17 +575,18 @@ function vContact(){
   <section class="page"><div class="wrap">
     <div class="narrow">
       <div class="kicker">문의</div>
-      <h2 class="h2">연락 주시면 찾아갑니다</h2>
+      <h1 class="h2">연락 주시면 찾아갑니다</h1>
       <p class="lede">예술인·단체, 기업·기관 어느 쪽이든 괜찮습니다. 30분만 내어 주시면 설명드리겠습니다.</p>
       ${form}
       <div class="ctable">${rows}</div>
+      <p class="vh" id="copy-live" aria-live="polite"></p>
       <div class="cols2" style="margin-top:3rem">
         <div>
-          <h4>예술인·단체라면</h4>
+          <h2 class="ch2">예술인·단체라면</h2>
           <p class="sub" style="max-width:none">공연이나 작품 활동을 기록해 드립니다. 촬영·편집 비용은 받지 않습니다. 대신 그 결과물을 이 사이트와 후원 제안에 쓰게 해주시면 됩니다. 지분이나 공동명의는 없고, 콘텐츠 이용허락 계약만 맺습니다.</p>
         </div>
         <div>
-          <h4>기업·기관이라면</h4>
+          <h2 class="ch2">기업·기관이라면</h2>
           <p class="sub" style="max-width:none">참여 가능한 단체 후보, 일정표, 예산안, 계약서 초안을 가지고 찾아갑니다. 어떤 팀을 후원할지는 함께 고릅니다. 먼저 <a href="#sponsor">후원 안내</a>를 보시면 제도와 금액 구조를 확인하실 수 있습니다.</p>
         </div>
       </div>
@@ -581,7 +599,7 @@ function vManage(){
   <section class="page"><div class="wrap">
     <div class="narrow">
       <div class="kicker">관리 도구</div>
-      <h2 class="h2">아티스트 추가하기</h2>
+      <h1 class="h2">아티스트 추가하기</h1>
       <p class="lede">아래를 채우고 <b>JSON 복사</b>를 누르면, 붙여넣을 코드가 만들어집니다. 그걸 데이터 파일의 artists 목록에 추가하면 사이트에 올라갑니다.</p>
     </div>
     <div class="pathnote">
@@ -615,7 +633,7 @@ function vManage(){
         <button class="btn solid" id="m-make" type="button">JSON 만들기</button>
       </div>
       <div>
-        <h4 style="font-size:.8rem;letter-spacing:.1em;color:var(--fg-light);margin-bottom:1rem">붙여넣을 코드</h4>
+        <h2 style="font-size:.8rem;letter-spacing:.1em;color:var(--fg-light);margin-bottom:1rem">붙여넣을 코드</h2>
         <div class="out" id="m-out">왼쪽을 채우고 «JSON 만들기»를 누르세요.</div>
         <button class="copy" id="m-copy" type="button" style="margin-top:1rem;padding:.6rem 1rem">JSON 복사</button>
         <p class="hint">기본 정보(편성·공연 길이 등)와 활동 이력은 파일에서 직접 채우시거나 저에게 말씀하시면 넣어드립니다.</p>
@@ -719,6 +737,11 @@ function wireCalc(){
   const render = () => {
     const man = Number(rng.value), w = man * 10000;
     document.getElementById("amt-label").textContent = won(man) + "만원";
+    /* 슬라이더 숫자를 "3000" 이 아니라 "3,000만원" 으로 읽게 한다 */
+    rng.setAttribute("aria-valuetext", won(man) + "만원");
+    const live = document.getElementById("calc-live");
+    if (live) live.textContent = "연간 후원금 " + won(man) + "만원 — 기업이 내는 돈 " + won(w)
+      + "원, 국가가 더하는 돈 최대 " + won(w) + "원, 예술인에게 전달 최대 " + won(w * 2) + "원";
     document.getElementById("o-company").textContent = won(w) + "원";
     document.getElementById("o-match").textContent = won(w) + "원";
     document.getElementById("o-total").textContent = won(w * 2) + "원";
@@ -742,7 +765,13 @@ function wireCalc(){
 /* ---------- copy buttons ---------- */
 
 function copyText(btn, text){
-  const done = ok => { const o = btn.textContent; btn.textContent = ok ? "복사됨" : "선택하세요"; setTimeout(() => { btn.textContent = o; }, 1600); };
+  const say = m => { const r = document.getElementById("copy-live"); if (r) r.textContent = m; };
+  const done = ok => {
+    const o = btn.textContent;
+    btn.textContent = ok ? "복사됨" : "복사 실패";
+    say(ok ? "복사했습니다." : "복사하지 못했습니다. 값을 직접 선택해 복사해 주십시오.");
+    setTimeout(() => { btn.textContent = o; }, 1600);
+  };
   try {
     navigator.clipboard.writeText(text).then(() => done(true)).catch(() => done(false));
   } catch (e) { done(false); }
@@ -788,7 +817,7 @@ function wireManage(){
 
 function fillFooter(){
   document.getElementById("sources").innerHTML =
-    C.sources.map(([t, u]) => `<li><a href="${E(u)}" target="_blank" rel="noopener">${E(t)}</a></li>`).join("");
+    C.sources.map(([t, u]) => `<li><a href="${E(u)}" target="_blank" rel="noopener">${E(t)}<span class="vh"> (새 창에서 열림)</span></a></li>`).join("");
   document.getElementById("fnote").innerHTML =
     `<p><b>${E(C.site.name)}</b>는 상표 출원을 준비 중인 이름입니다. 샘플로 표시된 아티스트와 기록은 구조를 보여주기 위한 예시이고, 제도와 숫자는 위 공개 자료에서 가져왔습니다.</p>`;
 }
@@ -803,11 +832,12 @@ fetch("data/content.json", { cache: "no-store" })
     fillFooter();
     route();
   })
-  .catch(() => {
+  .catch(err => {
+    console.error("content.json 을 불러오지 못했습니다.", err);
     app.innerHTML = `<section class="page"><div class="wrap"><div class="err">
       <b>내용을 불러오지 못했습니다.</b><br>
-      <code>data/content.json</code> 파일이 이 페이지와 같은 위치에 있어야 합니다.
-      파일을 열어보시고 쉼표나 괄호가 빠지지 않았는지 확인해 주세요.
+      잠시 뒤 새로 고침해 주십시오. 계속 같은 화면이 나오면 사이트 쪽 문제이니
+      조금 뒤에 다시 들러 주십시오.
     </div></div></section>`;
   });
 
