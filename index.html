@@ -146,13 +146,34 @@ nav .wrap{display:flex;align-items:center;gap:1.15rem;padding-block:.8rem;flex-w
 
 /* tables */
 .tscroll{overflow-x:auto;margin-top:2rem;border:1px solid var(--line-strong);border-radius:18px;background:var(--surface)}
-table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:34rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:34rem;table-layout:fixed}
+@media (min-width:901px){
+  .tscroll th:nth-child(1),.tscroll td:nth-child(1){width:23%}
+  .tscroll th:nth-child(2),.tscroll td:nth-child(2){width:17%}
+  .tscroll th:nth-child(3),.tscroll td:nth-child(3){width:17%}
+  .tscroll th:nth-child(4),.tscroll td:nth-child(4){width:43%}
+}
+.tscroll td.fig small{white-space:normal}
+.tscroll td .yn{white-space:normal;display:inline-block}
 th,td{text-align:left;padding:.95rem 1.05rem;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-family:var(--f-head);font-weight:700;font-size:.81rem;letter-spacing:.04em;background:var(--surface-2);white-space:nowrap}
 td.fig{font-family:var(--f-head);font-weight:800;font-size:1.12rem;color:var(--ink);white-space:nowrap;letter-spacing:-.02em}
 td small{display:block;color:var(--fg-mid);font-size:.85rem;line-height:1.6}
 tr:last-child td{border-bottom:0}
 .dutytag{font-size:.7rem;background:var(--ink-soft);color:var(--ink);padding:.15rem .45rem;border-radius:99px;font-weight:500;white-space:nowrap}
+@media (max-width:900px){
+  .tscroll{overflow:visible;border:0;background:transparent;border-radius:0}
+  .tscroll table{min-width:0;display:block;table-layout:auto}
+  .tscroll td{width:auto}
+  .tscroll thead{display:none}
+  .tscroll tbody,.tscroll tr,.tscroll td{display:block}
+  .tscroll tr{background:var(--surface);border:1px solid var(--line-strong);border-radius:16px;padding:.5rem 0;margin-bottom:.9rem}
+  .tscroll tr:last-child{margin-bottom:0}
+  .tscroll td{border-bottom:0;padding:.5rem 1.1rem}
+  .tscroll td.fig{white-space:normal;font-size:1.3rem}
+  .tscroll td::before{content:attr(data-l);display:block;font-family:var(--f-head);font-weight:700;font-size:.7rem;letter-spacing:.08em;color:var(--fg-light);margin-bottom:.3rem}
+  .tscroll td.tn::before{display:none}
+}
 
 /* money block */
 .money{margin-top:2.4rem;background:var(--glass);border:1px solid var(--glass-line);border-radius:20px;overflow:hidden}
@@ -560,10 +581,10 @@ function progTable(){
       <tbody>
         ${D.programs.map(p => `
         <tr>
-          <td><b class="tname" style="font-weight:500">${svgi(p.ic)}<span>${E(p.name)}</span></b><small>${p.duty ? '<span class="dutytag">법정 의무</span> ' : ""}${E(p.label)}</small></td>
-          <td class="fig">${E(p.figure)}<small style="color:var(--fg-mid);font-weight:400;font-family:var(--f-body);font-size:.82rem">${E(p.figureNote)}</small></td>
-          <td><span class="yn ${/요건 없음/.test(p.who) ? "y" : "n"}">${E(p.who)}</span></td>
-          <td>${E(p.body)}</td>
+          <td class="tn" data-l="제도"><b class="tname" style="font-weight:500">${svgi(p.ic)}<span>${E(p.name)}</span></b><small>${p.duty ? '<span class="dutytag">법정 의무</span> ' : ""}${E(p.label)}</small></td>
+          <td class="fig" data-l="숫자">${E(p.figure)}<small style="color:var(--fg-mid);font-weight:400;font-family:var(--f-body);font-size:.82rem">${E(p.figureNote)}</small></td>
+          <td data-l="열려 있는 대상"><span class="yn ${/요건 없음/.test(p.who) ? "y" : "n"}">${E(p.who)}</span></td>
+          <td data-l="내용">${E(p.body)}</td>
         </tr>`).join("")}
       </tbody>
     </table>
