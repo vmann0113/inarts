@@ -12,7 +12,7 @@
       "phone": "",
       "email": "",
       "base": "부산",
-      "formEndpoint": "",
+      "formEndpoint": "https://formspree.io/f/mgayenjl",
       "privacyNote": "문의 처리와 회신에만 사용하며, 회신이 끝나면 지웁니다. 받는 항목은 이름·이메일·소속·문의 내용입니다."
     }
   },
