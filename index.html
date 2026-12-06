@@ -5,27 +5,27 @@
 <!-- 아직 알릴 때가 아니므로 검색 결과에 올리지 않는다. robots.txt 로 막으면 크롤러가 이 줄을 못 보고
      주소만 검색에 걸릴 수 있어, 막지 않고 이 줄로 거절한다. 공개할 때 이 한 줄만 지우면 된다 -->
 <meta name="robots" content="noindex, nofollow">
-<title>인아츠 — 장애예술인의 활동을 기록하고, 후원할 곳을 찾아줍니다</title>
+<title>인아츠 — 기회에서 밀려난 예술인의 자리를 만들고, 그 과정을 기록합니다</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="theme-color" content="#0A0A0B">
+<meta name="theme-color" content="#FBFAF7">
 <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="brand/symbol-256.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
-/* Layout: 검정 바탕 위의 전시장 — 위버스 톤, 유리 재질, Pretendard.
-   토큰 이름은 바꾸지 않는다. 값만 어두운 쪽으로 갈아끼워 기존 화면이 그대로 따라오게 한다 */
+/* Layout: 밝은 아이보리 바탕. 토큰 이름은 그대로 두고 값만 밝은 쪽으로 갈아끼운다.
+   본문 색은 전부 WCAG AA(4.5:1) 이상으로 맞춰 둔다 */
 :root{
-  --bg:#0A0A0B; --surface:#121214; --surface-2:#141417;
-  --fg:#F2F2F3; --fg-mid:#AFAFB8; --fg-light:#8E8E98;
-  --line:rgba(255,255,255,.10); --line-strong:rgba(255,255,255,.28);
-  --ink:#3FD9C0; --ink-fg:#06211D; --ink-soft:rgba(63,217,192,.10);
-  --sun:#F3B860; --sun-soft:rgba(243,184,96,.10);
-  --glass:rgba(255,255,255,.055); --glass-line:rgba(255,255,255,.14);
+  --bg:#FBFAF7; --surface:#FFFFFF; --surface-2:#F2EFE9;
+  --fg:#16171B; --fg-mid:#53565F; --fg-light:#6B6F79;
+  --line:rgba(22,23,27,.11); --line-strong:rgba(22,23,27,.24);
+  --ink:#087263; --ink-fg:#FFFFFF; --ink-soft:rgba(8,114,99,.10);
+  --sun:#A2630B; --sun-soft:rgba(226,160,60,.17);
+  --glass:#FFFFFF; --glass-line:rgba(22,23,27,.11);
   --f-head:"Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif;
   --f-serif:"Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif;
   --f-body:"Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif;
-  color-scheme:dark;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:1.02rem;line-height:1.8;-webkit-font-smoothing:antialiased;letter-spacing:-.006em;word-break:keep-all;overflow-wrap:anywhere}
@@ -39,7 +39,7 @@ img{max-width:100%}
 
 /* nav */
 /* 유리 헤더. 뒤가 비치되 글자 대비가 떨어지지 않도록 불투명 막을 먼저 깐다 */
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(10,10,11,.78);
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(251,250,247,.82);
     -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
     border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:1.15rem;padding-block:.8rem;flex-wrap:wrap}
@@ -61,8 +61,8 @@ nav .wrap{display:flex;align-items:center;gap:1.15rem;padding-block:.8rem;flex-w
 
 /* hero */
 .hero{position:relative;margin-top:calc(-1 * env(safe-area-inset-top,0px));border-bottom:1px solid var(--line);overflow:hidden;
-  background:radial-gradient(70% 85% at 76% 0%,rgba(63,217,192,.16),transparent 60%),
-             radial-gradient(60% 80% at 4% 100%,rgba(243,184,96,.08),transparent 58%),var(--bg)}
+  background:radial-gradient(72% 88% at 78% 0%,rgba(8,114,99,.13),transparent 62%),
+             radial-gradient(62% 82% at 2% 100%,rgba(226,160,60,.20),transparent 60%),var(--bg)}
 .hero-in{padding-top:calc(env(safe-area-inset-top,0px) + 4.2rem);padding-bottom:4.2rem;max-width:68rem;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 .hero h1{font-family:var(--f-head);font-weight:800;font-size:clamp(2.1rem,6vw,3.7rem);line-height:1.2;letter-spacing:-.04em;max-width:22ch}
 .hero h1 em{font-style:normal;background:linear-gradient(96deg,var(--ink),var(--sun));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -71,7 +71,7 @@ nav .wrap{display:flex;align-items:center;gap:1.15rem;padding-block:.8rem;flex-w
 .cta{display:flex;gap:.8rem;margin-top:2.2rem;flex-wrap:wrap}
 .btn{font-family:var(--f-head);font-weight:700;font-size:.95rem;min-height:48px;padding:.78rem 1.6rem;border-radius:999px;
   text-decoration:none;border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
-.btn.solid{background:var(--fg);color:#0A0A0B}
+.btn.solid{background:var(--fg);color:#FBFAF7}
 .btn.ghost{background:var(--glass);color:var(--fg);border-color:var(--glass-line);
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .btn.ghost:hover{border-color:var(--line-strong)}
@@ -111,7 +111,7 @@ nav .wrap{display:flex;align-items:center;gap:1.15rem;padding-block:.8rem;flex-w
 .card:hover{border-color:var(--line-strong);transform:translateY(-2px)}
 @media (prefers-reduced-motion:reduce){.card:hover{transform:none}}
 .art{aspect-ratio:4/3;display:grid;place-items:center;position:relative}
-.art .ph{font-size:.74rem;color:rgba(255,255,255,.92);background:rgba(0,0,0,.3);padding:.25rem .6rem;border-radius:99px}
+.art .ph{font-size:.74rem;color:#FFFFFF;background:rgba(22,23,27,.62);padding:.25rem .6rem;border-radius:99px}
 .art .sm,.dart .sm{position:absolute;top:.7rem;left:.7rem;z-index:2;font-family:var(--f-head);font-size:.74rem;font-weight:700;background:rgba(20,18,26,.9);color:#fff;padding:.3rem .66rem;border-radius:7px;letter-spacing:.01em}
 .samplenote{display:block;margin:1.4rem 0 0;font-size:.86rem;line-height:1.7;background:var(--sun-soft);color:var(--sun);padding:.85rem 1.1rem;border-radius:10px;max-width:58ch}
 .card-b{padding:1.25rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
@@ -142,7 +142,7 @@ nav .wrap{display:flex;align-items:center;gap:1.15rem;padding-block:.8rem;flex-w
 .tl li{display:grid;grid-template-columns:4.6rem 1fr;gap:.8rem;align-items:baseline}
 .tl time{font-size:.82rem;color:var(--fg-light)}
 .cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:2.4rem;margin-top:3rem}
-.notebox{background:var(--ink-soft);border:1px solid rgba(63,217,192,.2);border-radius:18px;padding:1.5rem;font-size:.94rem;margin-top:1.4rem}
+.notebox{background:var(--ink-soft);border:1px solid rgba(8,114,99,.22);border-radius:18px;padding:1.5rem;font-size:.94rem;margin-top:1.4rem}
 
 /* tables */
 .tscroll{overflow-x:auto;margin-top:2rem;border:1px solid var(--line-strong);border-radius:18px;background:var(--surface)}
@@ -279,631 +279,672 @@ html{scroll-padding-top:6rem}
 .skip:focus{left:0;top:env(safe-area-inset-top,0px)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style>
+/* 조문·정관 인용 — 1차 출처를 그대로 보여주는 자리 */
+.lawl{display:flex;flex-direction:column;gap:1rem;margin-top:2rem}
+.law{background:var(--glass);border:1px solid var(--glass-line);border-radius:16px;padding:1.4rem 1.5rem;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.law .lt{display:inline-block;font-family:var(--f-head);font-size:.72rem;font-weight:700;letter-spacing:.06em;background:var(--ink-soft);color:var(--ink);padding:.22rem .6rem;border-radius:99px;margin-bottom:.9rem}
+.law blockquote{margin:0;font-size:.97rem;line-height:1.82;border-left:2px solid var(--ink);padding-left:1.05rem;color:var(--fg)}
+.law cite{display:block;font-style:normal;font-size:.83rem;color:var(--fg-light);margin-top:.8rem}
+.yn{font-family:var(--f-head);font-weight:700;font-size:.74rem;padding:.22rem .55rem;border-radius:6px;white-space:nowrap}
+.yn.y{background:var(--ink-soft);color:var(--ink)}
+.yn.n{background:var(--sun-soft);color:var(--sun)}
+.notice{margin-top:2.1rem;background:var(--sun-soft);color:var(--sun);border-radius:14px;padding:1.25rem 1.45rem;font-size:.93rem;line-height:1.78;max-width:62ch}
+.plain{margin-top:1.6rem;font-size:.95rem;line-height:1.85;color:var(--fg-mid);max-width:60ch}
+.ordlist{list-style:none;padding:0;margin:2.1rem 0 0;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.ordlist li{display:grid;grid-template-columns:6.5rem 1fr;gap:1.2rem;padding:1.05rem 0;border-bottom:1px solid var(--line);align-items:start;min-width:0}
+.ordlist .ow{font-family:var(--f-head);font-weight:700;font-size:.86rem;color:var(--ink);letter-spacing:.02em}
+.ordlist .od{font-size:.96rem;color:var(--fg-mid)}
+@media (max-width:620px){.ordlist li{grid-template-columns:1fr;gap:.25rem}}
+.sbox ul li{display:block}
+.sbox ul li b{display:block;color:var(--fg);font-weight:500;font-size:.94rem}
+.sbox ul li small{display:block;font-size:.85rem;line-height:1.65;color:var(--fg-mid)}
+.herobadge{display:inline-flex;gap:.5rem;margin-bottom:1.5rem;font-size:.85rem;background:var(--sun-soft);color:var(--sun);padding:.5rem 1rem;border-radius:14px;font-weight:500;max-width:56ch;line-height:1.7;align-items:flex-start}
 
-<a class="skip" id="skiplink" href="#app">본문으로 건너뛰기</a>
+/* 하는 일 — 정관 사업 카드 */
+.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.1rem;margin-top:2.4rem}
+.work{background:var(--glass);border:1px solid var(--glass-line);border-radius:18px;padding:1.6rem 1.5rem;min-width:0;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.work .wn{font-family:var(--f-head);font-weight:800;font-size:.8rem;color:var(--ink);letter-spacing:.08em;display:block;margin-bottom:.7rem}
+.work h3{font-size:1.14rem;margin-bottom:.6rem}
+.work p{font-size:.93rem;color:var(--fg-mid);line-height:1.8}
+.work .wc{display:block;font-size:.8rem;color:var(--fg-light);margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--line);line-height:1.65}
+
+/* 예술인용 제도 카드 */
+.prog{background:var(--glass);border:1px solid var(--glass-line);border-radius:18px;padding:1.6rem 1.6rem;margin-top:1.1rem}
+.prog h3{font-size:1.14rem;margin-bottom:.55rem}
+.prog .pw{display:inline-block;font-size:.78rem;background:var(--ink-soft);color:var(--ink);padding:.22rem .6rem;border-radius:99px;margin-bottom:.9rem;font-weight:500}
+.prog p{font-size:.94rem;color:var(--fg-mid);line-height:1.82}
+.prog .ps{display:block;font-size:.81rem;color:var(--fg-light);margin-top:.9rem}
+
+@media (max-width:460px){
+  nav .wrap{gap:.7rem;padding-block:.65rem}
+  .navlink{font-size:.83rem}
+  .brand .bt{font-size:1rem}
+  .brand img{width:26px;height:26px}
+}
+
+/* ── 아이콘 ───────────────────────────────── */
+.ico{width:1.5rem;height:1.5rem;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.iconbox{width:3rem;height:3rem;border-radius:15px;display:grid;place-items:center;background:var(--ink-soft);color:var(--ink);margin-bottom:1.05rem}
+.iconbox.sun{background:var(--sun-soft);color:var(--sun)}
+.step .iconbox{margin-bottom:1rem}
+
+/* ── 히어로 장식 ──────────────────────────── */
+.heroart{position:absolute;right:-5rem;top:50%;transform:translateY(-50%);width:min(40rem,62vw);opacity:.78;pointer-events:none;z-index:0}
+.hero-in{position:relative;z-index:1}
+@media (max-width:900px){.heroart{opacity:.3;right:-12rem}}
+@media (prefers-reduced-transparency:reduce){.heroart{display:none}}
+
+/* ── 숫자 타일 ────────────────────────────── */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12.5rem),1fr));gap:1rem;margin-top:2.3rem}
+.stat{background:var(--glass);border:1px solid var(--glass-line);border-radius:18px;padding:1.5rem 1.4rem;min-width:0}
+.stat.duty{background:var(--sun-soft);border-color:rgba(226,160,60,.42)}
+.stat:not(.duty){background:var(--ink-soft);border-color:rgba(8,114,99,.26)}
+.stat .sf{font-family:var(--f-head);font-weight:800;font-size:clamp(1.45rem,3.3vw,1.95rem);letter-spacing:-.03em;line-height:1.15;color:var(--fg);display:block}
+.stat .sl{display:block;font-size:.85rem;color:var(--fg-mid);line-height:1.65;margin-top:.5rem}
+.stat .sn{display:block;font-size:.79rem;color:var(--fg-light);margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--line);line-height:1.6}
+
+/* ── 순서 타임라인 ────────────────────────── */
+.tline{list-style:none;padding:0;margin:2.2rem 0 0}
+.tline li{position:relative;padding:0 0 2rem 3rem;min-width:0}
+.tline li::before{content:"";position:absolute;left:.68rem;top:1.9rem;bottom:0;width:2px;background:var(--line)}
+.tline li:last-child{padding-bottom:0}
+.tline li:last-child::before{display:none}
+.tline .dot{position:absolute;left:0;top:.2rem;width:1.55rem;height:1.55rem;border-radius:50%;border:2px solid var(--line-strong);background:var(--bg);display:grid;place-items:center;font-family:var(--f-head);font-size:.72rem;font-weight:800;color:var(--fg-light)}
+.tline li.on .dot{border-color:var(--ink);background:var(--ink);color:var(--ink-fg)}
+.tline li.on::before{background:linear-gradient(var(--ink),var(--line))}
+.tline .tw{display:block;font-family:var(--f-head);font-weight:700;font-size:.96rem;color:var(--fg)}
+.tline li.on .tw{color:var(--ink)}
+.tline .td{display:block;font-size:.95rem;color:var(--fg-mid);margin-top:.28rem;line-height:1.8}
+
+/* ── 장르 칩 ──────────────────────────────── */
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.9rem}
+.chip{display:inline-flex;align-items:center;gap:.5rem;padding:.52rem 1rem;border-radius:99px;background:var(--surface);border:1px solid var(--glass-line);font-size:.91rem;font-weight:500;color:var(--fg)}
+.chip svg{width:1.15rem;height:1.15rem;flex:none;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── 아이콘 카드 그리드 ───────────────────── */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14.5rem),1fr));gap:1rem;margin-top:2.2rem}
+.cgrid.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
+.ccard{background:var(--surface);border:1px solid var(--glass-line);border-radius:16px;padding:1.35rem 1.3rem;min-width:0}
+.ccard .ci{width:2.5rem;height:2.5rem;border-radius:12px;display:grid;place-items:center;background:var(--ink-soft);color:var(--ink);margin-bottom:.95rem}
+.ccard .ci svg{width:1.3rem;height:1.3rem;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ccard b{display:block;font-family:var(--f-head);font-size:1rem;font-weight:700;margin-bottom:.35rem}
+.ccard span{display:block;font-size:.89rem;color:var(--fg-mid);line-height:1.72}
+.ccard em{display:block;font-style:normal;font-size:.8rem;color:var(--fg-light);margin-top:.65rem;padding-top:.6rem;border-top:1px solid var(--line);line-height:1.6}
+
+/* ── 아이콘 목록 ──────────────────────────── */
+.ilist{list-style:none;padding:0;margin:2.1rem 0 0;display:grid;gap:1rem;max-width:52rem}
+.ilist li{display:grid;grid-template-columns:2.3rem 1fr;gap:1rem;align-items:start;min-width:0}
+.ilist .ii{width:2.3rem;height:2.3rem;border-radius:11px;display:grid;place-items:center;background:var(--sun-soft);color:var(--sun)}
+.ilist .ii svg{width:1.2rem;height:1.2rem;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ilist p{font-size:.96rem;color:var(--fg-mid);line-height:1.78;padding-top:.22rem}
+
+/* ── 숫자 띠 ──────────────────────────────── */
+.nstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));margin-top:2.3rem;border:1px solid var(--glass-line);border-radius:18px;overflow:hidden;background:var(--surface)}
+.nstrip div{padding:1.5rem 1.4rem;border-right:1px solid var(--line);min-width:0}
+.nstrip div:last-child{border-right:none}
+.nstrip b{display:block;font-family:var(--f-head);font-weight:800;font-size:clamp(1.35rem,3vw,1.8rem);letter-spacing:-.03em;color:var(--ink);line-height:1.2}
+.nstrip span{display:block;font-size:.85rem;color:var(--fg-mid);margin-top:.45rem;line-height:1.65}
+@media (max-width:560px){.nstrip div{border-right:none;border-bottom:1px solid var(--line)}.nstrip div:last-child{border-bottom:none}}
+
+/* ── 연락처 줄의 아이콘 ───────────────────── */
+.crow .cl{display:inline-flex;align-items:center;gap:.5rem}
+.crow .cl svg{width:1.05rem;height:1.05rem;flex:none;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── 점 패턴을 깐 교차 섹션 ───────────────── */
+.page.alt{background-image:radial-gradient(circle,rgba(22,23,27,.055) 1px,transparent 1px);background-size:22px 22px}
+
+/* ── 드리는 것 카드 (비용 뱃지 포함) ─────── */
+.gcard{position:relative;padding-top:3.2rem}
+.gcard .gb{position:absolute;top:1.15rem;right:1.15rem}
+
+/* ── 제도 카드의 금액 뱃지 ───────────────── */
+.prog{position:relative}
+.prog .pf{display:inline-block;font-family:var(--f-head);font-weight:800;font-size:1.45rem;letter-spacing:-.03em;color:var(--ink);background:var(--ink-soft);padding:.35rem .85rem;border-radius:12px;margin-bottom:.9rem}
+.prog .ph{display:flex;align-items:center;gap:.7rem;margin-bottom:.55rem}
+.prog .ph > span{width:2.3rem;height:2.3rem;flex:none;border-radius:11px;display:grid;place-items:center;background:var(--ink-soft);color:var(--ink)}
+.prog .ph svg{width:1.2rem;height:1.2rem;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.prog .ph h3{margin:0}
+
+/* ── 표 첫 칸 아이콘 ──────────────────────── */
+.tname{display:flex;align-items:flex-start;gap:.6rem}
+.tname svg{width:1.15rem;height:1.15rem;flex:none;margin-top:.22rem;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── 조문 카드 머리 ───────────────────────── */
+.law .lt{display:inline-flex;align-items:center;gap:.45rem}
+.law .lt svg{width:1rem;height:1rem;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── 푸터 ─────────────────────────────────── */
+footer{border-top:3px solid var(--ink)}
+.fbrand{display:flex;align-items:center;gap:.6rem;margin-bottom:1rem}
+.fbrand img{width:30px;height:30px;display:block}
+.fbrand b{font-family:var(--f-head);font-weight:800;font-size:1.05rem;letter-spacing:.015em;color:var(--fg)}
+footer ul li a::before{content:"→ ";color:var(--ink)}
+
+/* ── 그림 띠 ──────────────────────────────── */
+.band{position:relative;margin:2.3rem 0 0;border-radius:20px;overflow:hidden;border:1px solid var(--glass-line);background:var(--surface)}
+.band img{width:100%;height:auto;display:block}
+.band .bcap{position:absolute;left:1.3rem;right:1.3rem;bottom:1rem;z-index:2;margin:0;font-size:.83rem;line-height:1.65;color:var(--fg-mid)}
+</style>
+
+<a class="skip" href="#app">본문으로 건너뛰기</a>
+
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden">
+  <symbol id="i-stage" viewBox="0 0 24 24"><path d="M12 2.6 4.6 19.4h14.8L12 2.6Z" opacity=".32"/><path d="M2 20.4h20"/><circle cx="12" cy="14.3" r="2.1"/><path d="M12 16.4v4"/></symbol>
+  <symbol id="i-edu" viewBox="0 0 24 24"><rect x="3" y="3.6" width="18" height="12" rx="2.2"/><path d="M7 7.6h8M7 11.1h5"/><path d="M12 15.6v2.6M8.4 20.4h7.2"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M9.6 14.4 14.4 9.6"/><path d="M11.4 7.1 13 5.5a3.9 3.9 0 1 1 5.5 5.5l-1.6 1.6"/><path d="M12.6 16.9 11 18.5A3.9 3.9 0 1 1 5.5 13l1.6-1.6"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="2.4" y="6" width="13.2" height="12" rx="2.2"/><path d="m15.6 10.9 6-3.4v9l-6-3.4"/><circle cx="8" cy="12" r="2.4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m20.2 20.2-4.9-4.9"/><path d="M8.4 10.8h4.8M10.8 8.4v4.8" opacity=".45"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 8.2v7.6M8.2 12h7.6"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="3.6"/><path d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6"/></symbol>
+  <symbol id="i-won" viewBox="0 0 24 24"><rect x="2.2" y="5.4" width="19.6" height="13.2" rx="2.2"/><path d="M7.6 10.2 9.4 15l1.8-4 1.8 4 1.8-4.8"/><path d="M6.4 11.6h11.2" opacity=".45"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9.4" cy="19.6" r="1.5"/><circle cx="17.6" cy="19.6" r="1.5"/><path d="M2.4 3.4h2.4l2.5 11.1h11l2.3-7.7H6.2"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V5.4l11-2v12.2"/><circle cx="6.4" cy="18" r="2.6"/><circle cx="17.4" cy="15.6" r="2.6"/></symbol>
+  <symbol id="i-motion" viewBox="0 0 24 24"><path d="M3.4 18.6c3.4-1 5.4-3.4 6-7.2.7-4.3 3.3-6.4 7.8-6.4"/><circle cx="18.6" cy="5" r="2.2"/><path d="M4 12.4h4M3 15.6h2.6" opacity=".5"/></symbol>
+  <symbol id="i-mask" viewBox="0 0 24 24"><path d="M4 5.4h16v6.2c0 4.5-3.6 8.2-8 8.2s-8-3.7-8-8.2V5.4Z"/><path d="M8.6 10.2h.01M15.4 10.2h.01"/><path d="M9.2 15c1.7 1.3 3.9 1.3 5.6 0"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.2a8.8 8.8 0 0 0 0 17.6c1.5 0 2.2-1 2.2-2 0-1.5-1.3-1.8-1.3-3 0-.9.8-1.6 1.8-1.6h1.9a4.6 4.6 0 0 0 4.6-4.6C21.2 5.9 17 3.2 12 3.2Z"/><circle cx="7.6" cy="10" r="1.1"/><circle cx="11.4" cy="7.2" r="1.1"/><circle cx="15.8" cy="8.4" r="1.1"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.2h6a3 3 0 0 1 3 3v12a2.4 2.4 0 0 0-2.4-2.4H4V4.2Z"/><path d="M20 4.2h-6a3 3 0 0 0-3 3v12a2.4 2.4 0 0 1 2.4-2.4H20V4.2Z"/></symbol>
+  <symbol id="i-mix" viewBox="0 0 24 24"><circle cx="9" cy="9" r="5.2"/><circle cx="15" cy="15" r="5.2"/></symbol>
+  <symbol id="i-free" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="m6.4 17.6 11.2-11.2"/></symbol>
+  <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="4.4" y="10.6" width="15.2" height="10" rx="2.4"/><path d="M8.2 10.6V7.4a3.8 3.8 0 0 1 7.3-1.4"/><path d="M12 14.4v2.6"/></symbol>
+  <symbol id="i-doors" viewBox="0 0 24 24"><path d="M3 12h18"/><path d="m7.4 7.6-4.4 4.4 4.4 4.4M16.6 7.6l4.4 4.4-4.4 4.4"/></symbol>
+  <symbol id="i-copyright" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M14.8 9.6a3.6 3.6 0 1 0 0 4.8"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 5.8v5.4c0 4.2 2.9 7.8 7 9.2 4.1-1.4 7-5 7-9.2V5.8L12 3Z"/><path d="m9.2 11.8 2 2 3.6-3.8"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.4 12S5.8 6 12 6s9.6 6 9.6 6-3.4 6-9.6 6-9.6-6-9.6-6Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.8 1-5.9L3.5 9.8l5.9-.8L12 3.6Z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.4" y="10.4" width="15.2" height="10" rx="2.4"/><path d="M8.2 10.4V7.6a3.8 3.8 0 0 1 7.6 0v2.8"/><path d="M12 14.2v2.6"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.4" y="6" width="13.2" height="12" rx="2.2"/><path d="m15.6 10.9 6-3.4v9l-6-3.4"/><path d="m7.4 10 3.6 2-3.6 2v-4Z"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="2.6" y="6.6" width="18.8" height="13.2" rx="2.4"/><path d="M8 6.6 9.4 4h5.2L16 6.6"/><circle cx="12" cy="13.4" r="3.4"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2.8" width="6" height="11" rx="3"/><path d="M5.6 11.4a6.4 6.4 0 0 0 12.8 0"/><path d="M12 17.8v3.4M8.6 21.2h6.8"/></symbol>
+  <symbol id="i-press" viewBox="0 0 24 24"><path d="M3.4 5.4h13.2v13.2a2 2 0 0 0 2 2H5.4a2 2 0 0 1-2-2V5.4Z"/><path d="M16.6 9h2a2 2 0 0 1 2 2v7.6a2 2 0 0 1-2 2"/><path d="M6.4 8.6h7M6.4 12h7M6.4 15.4h4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3.4 20.6h17.2"/><rect x="5" y="12" width="3.4" height="6"/><rect x="10.3" y="7.4" width="3.4" height="10.6"/><rect x="15.6" y="9.8" width="3.4" height="8.2"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2.8h7.6L19 8.2v13H6V2.8Z"/><path d="M13.4 2.8v5.6H19"/><path d="M8.8 13h7.2M8.8 16.4h5"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 20.6V4.4h10v16.2"/><path d="M14 9.6h6v11"/><path d="M7 8h4M7 11.6h4M7 15.2h4"/><path d="M2.6 20.6h18.8"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.6" y="5" width="18.8" height="14" rx="2.4"/><path d="m3.6 7 8.4 6 8.4-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.4s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10.2" r="2.6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.4" y="5.2" width="17.2" height="15.4" rx="2.4"/><path d="M3.4 9.8h17.2M8 2.8v4.4M16 2.8v4.4"/></symbol>
+  <symbol id="i-id" viewBox="0 0 24 24"><rect x="2.6" y="5.2" width="18.8" height="13.6" rx="2.4"/><path d="M6.6 9.4h4.2M6.6 12.4h4.2M6.6 15.4h6.6"/><circle cx="16.8" cy="11" r="2"/></symbol>
+</svg>
+
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="#home"><img src="brand/symbol-128.png" width="30" height="30" alt="" aria-hidden="true"><span class="bt">INARTS</span><span class="vh">인아츠 홈으로</span></a>
-    <a class="navlink" href="#home" data-nav="home">소개</a>
-    <a class="navlink" href="#artists" data-nav="artists">아티스트</a>
-    <a class="navlink" href="#records" data-nav="records">기록</a>
-    <a class="navlink" href="#sponsor" data-nav="sponsor">후원 안내</a>
-    <a class="navlink" href="#contact" data-nav="contact">문의</a>
-    <span class="badge" id="stagebadge">준비 단계</span>
+    <a class="brand" href="#home">
+      <img src="brand/symbol-128.png" alt="" width="30" height="30">
+      <span class="bt">INARTS</span>
+    </a>
+    <a class="navlink" href="#home" data-r="home">소개</a>
+    <a class="navlink" href="#work" data-r="work">하는 일</a>
+    <a class="navlink" href="#join" data-r="join">참여</a>
+    <a class="navlink" href="#org" data-r="org">기업·기관</a>
+    <a class="navlink" href="#contact" data-r="contact">문의</a>
   </div>
 </nav>
 
-<noscript>
-  <section class="page"><div class="wrap"><div class="err">
-    <b>자바스크립트가 꺼져 있습니다.</b><br>
-    이 사이트는 내용을 자바스크립트로 불러옵니다. 브라우저 설정에서 자바스크립트를 켜 주시면 내용이 보입니다.
-  </div></div></section>
-</noscript>
-
-<main id="app"><div class="load">불러오는 중…</div></main>
+<main id="app" tabindex="-1"><div class="load">불러오는 중…</div></main>
 
 <footer>
-  <div class="wrap">
-    <h2 class="fh">근거 자료</h2>
-    <ul id="sources"></ul>
-    <div class="fnote" id="fnote"></div>
-  </div>
+  <div class="wrap" id="foot"></div>
 </footer>
 
 <script>
 const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-const won = n => n.toLocaleString("ko-KR");
 const app = document.getElementById("app");
-let C = null;
+let D = null;
 
-function hue(h, l1, l2){
-  return `background:radial-gradient(circle at 32% 32%, hsl(${h} 46% ${l1}%), hsl(${h} 42% ${l2}%))`;
+/* ---------- 공통 조각 ---------- */
+
+function svgi(id){
+  return `<svg aria-hidden="true" focusable="false"><use href="#i-${E(id)}"></use></svg>`;
+}
+
+function chips(list){
+  return `<div class="chips">${list.map(([i, n]) => `<span class="chip">${svgi(i)}${E(n)}</span>`).join("")}</div>`;
+}
+
+function cgrid(items, extra){
+  return `<div class="cgrid${extra ? " " + extra : ""}">${items.map(x => `
+    <div class="ccard">
+      <span class="ci">${svgi(x.ic)}</span>
+      <b>${E(x.h)}</b>
+      <span>${E(x.p)}</span>
+      ${x.em ? `<em>${E(x.em)}</em>` : ""}
+    </div>`).join("")}</div>`;
+}
+
+function ilist(items){
+  return `<ul class="ilist">${items.map(x => `
+    <li><span class="ii">${svgi(x.ic)}</span><p>${E(x.t)}</p></li>`).join("")}</ul>`;
+}
+
+function nstrip(rows){
+  return `<div class="nstrip">${rows.map(([a, b]) => `<div><b>${E(a)}</b><span>${E(b)}</span></div>`).join("")}</div>`;
+}
+
+function bandimg(src, label){
+  const dim = { "band-hall.webp": [1600, 679] };
+  const [w, h] = dim[src] || [1600, 893];
+  return `<figure class="band"><img src="img/${E(src)}" alt="${E(label)}" width="${w}" height="${h}" loading="lazy" decoding="async"></figure>`;
+}
+
+function icon(id, cls){
+  return `<span class="iconbox${cls ? " " + cls : ""}" aria-hidden="true"><svg class="ico"><use href="#i-${E(id)}"></use></svg></span>`;
+}
+
+function workCards(list){
+  return `<div class="works">${list.map(w => `
+    <div class="work">
+      ${icon(w.ic || "plus")}
+      <h3>${E(w.h)}</h3>
+      <p>${E(w.p)}</p>
+    </div>`).join("")}</div>`;
+}
+
+function statTiles(){
+  const ic = { edu: "edu", purchase: "cart", venue: "stage", matching: "link" };
+  return `<div class="stats">${D.programs.map(p => `
+    <div class="stat${p.duty ? " duty" : ""}">
+      ${icon(ic[p.id] || "plus", p.duty ? "sun" : "")}
+      <b class="sf">${E(p.figure)}</b>
+      <span class="sl">${E(p.figureNote)}</span>
+      <span class="sn">${p.duty ? "법정 의무 · " : ""}${E(p.name)}</span>
+    </div>`).join("")}</div>`;
+}
+
+function progTable(){
+  return `
+  <div class="tscroll" tabindex="0" role="region" aria-label="기관이 쓰는 제도 요약">
+    <table>
+      <caption class="vh">기업·기관이 쓰는 제도와 핵심 숫자</caption>
+      <thead><tr><th scope="col">제도</th><th scope="col">숫자</th><th scope="col">열려 있는 대상</th><th scope="col">내용</th></tr></thead>
+      <tbody>
+        ${D.programs.map(p => `
+        <tr>
+          <td><b class="tname" style="font-weight:500">${svgi(p.ic)}<span>${E(p.name)}</span></b><small>${p.duty ? '<span class="dutytag">법정 의무</span> ' : ""}${E(p.label)}</small></td>
+          <td class="fig">${E(p.figure)}<small style="color:var(--fg-mid);font-weight:400;font-family:var(--f-body);font-size:.82rem">${E(p.figureNote)}</small></td>
+          <td><span class="yn ${/요건 없음/.test(p.who) ? "y" : "n"}">${E(p.who)}</span></td>
+          <td>${E(p.body)}</td>
+        </tr>`).join("")}
+      </tbody>
+    </table>
+  </div>`;
 }
 
 /* ---------- views ---------- */
 
-function railCards(){
-  if (!C.artists || !C.artists.length) return '<p class="hint">아직 등록된 아티스트가 없습니다.</p>';
-  return C.artists.map(a => `
-    <a class="rcard" href="#artist-${E(a.id)}" aria-label="${E(a.name)} — ${E(a.type)} · ${E(a.genre)} · 자세히 보기">
-      <div class="rart" style="${hue(a.hue,46,24)}">${a.isSample ? '<span class="rtag">예시</span>' : ""}</div>
-      <div class="rb"><b>${E(a.name)}</b><span>${E(a.type)} · ${E(a.genre)}</span></div>
-    </a>`).join("");
-}
-
 function vHome(){
-  const s = C.site;
-  const demo = s.isDemo ? `<div class="demo-note">${E(s.demoNote)}</div>` : "";
+  const s = D.site, a = D.audience;
   return `
-  <header class="hero"><div class="hero-in">
-    ${demo}
-    <h1>장애예술인의 활동을 <em>기록하고</em>, 후원할 곳을 <em>찾아줍니다</em>.</h1>
-    <p class="one">${E(s.lede)}</p>
-    <div class="cta">
-      <a class="btn solid" href="#sponsor">기업·기관 담당자용 안내</a>
-      <a class="btn ghost" href="#artists">아티스트 보기</a>
-    </div>
-  </div></header>
-
-  <section class="railsec"><div class="wrap">
-    <div class="railhead">
-      <h2>기록 중인 아티스트</h2>
-      <a href="#artists">전체 보기 →</a>
-    </div>
-    <div class="rail" role="region" tabindex="0" aria-label="아티스트 가로 목록 — 좌우로 넘겨 볼 수 있습니다">${railCards()}</div>
-  </div></section>
-
-  <section class="page"><div class="wrap">
-    <div class="narrow">
-      <div class="kicker">어떻게 되나</div>
-      <h2 class="h2">세 단계입니다</h2>
-      <p class="lede">장애예술인의 가장 큰 문제는 활동이 흩어지는 것입니다. 해마다 다른 사업에 참여하고, 기록은 남지 않고, 다음 해에 보여줄 것이 없습니다.</p>
-    </div>
-    <div class="flow">
-      <div class="step"><div class="n">1</div><h3>기록합니다</h3><p>공연장과 작업실로 찾아가 촬영하고 편집합니다. 이동이 어려워 참여를 못 하는 경우가 많기 때문에 장비를 들고 갑니다.</p></div>
-      <div class="step"><div class="n">2</div><h3>쌓입니다</h3><p>한 사람에게 하나의 공간을 줍니다. 작품, 공연 영상, 활동 이력이 해를 넘겨 이어집니다.</p></div>
-      <div class="step"><div class="n">3</div><h3>연결합니다</h3><p>쌓인 기록을 후원이 필요한 기업·기관에 가져갑니다. 후원금은 예술인에게 바로 갑니다.</p></div>
-    </div>
-  </div></section>
-
-  <section class="page alt"><div class="wrap">
-    <div class="narrow">
-      <div class="kicker">누구를 위한 곳인가</div>
-      <h2 class="h2">양쪽이 서로를 못 찾고 있습니다</h2>
-    </div>
-    <div class="aud">
-      <div class="audbox a">
-        <div class="who">예술인과 단체에게</div>
-        <h3>활동이 자산으로 남습니다</h3>
-        <ul>
-          <li><span class="tick">✓</span><div><b>촬영과 편집은 저희가 합니다</b><small>비용을 받지 않습니다. 결과물은 아티스트도 함께 씁니다.</small></div></li>
-          <li><span class="tick">✓</span><div><b>후원할 기업을 찾아 연결합니다</b><small>기업과 1:1로 짝을 맺으면 국가가 후원금을 더 얹어줍니다.</small></div></li>
-          <li><span class="tick">✓</span><div><b>지원사업 신청 자료가 생깁니다</b><small>기록이 없어서 지원에서 밀리는 일이 줄어듭니다.</small></div></li>
-          <li><span class="tick">✓</span><div><b>지분도, 공동명의도 없습니다</b><small>콘텐츠 이용허락 계약만 맺습니다. 단체의 독립성은 그대로입니다.</small></div></li>
-        </ul>
-      </div>
-      <div class="audbox b">
-        <div class="who">기업과 기관에게</div>
-        <h3>해야 하는 일을 대신 설계합니다</h3>
-        <ul>
-          <li><span class="tick">✓</span><div><b>후원금이 두 배가 됩니다</b><small>국가 매칭으로 500만원이 최대 1,000만원이 되어 전달됩니다.</small></div></li>
-          <li><span class="tick">✓</span><div><b>법정 의무를 채울 수 있습니다</b><small>공공기관의 창작물 3% 우선구매, 국공립 공연장의 연 1회 개최 의무.</small></div></li>
-          <li><span class="tick">✓</span><div><b>쓸 수 있는 결과물을 드립니다</b><small>영상·사진·보도자료·성과 리포트를 그대로 넘깁니다.</small></div></li>
-          <li><span class="tick">✓</span><div><b>증빙까지 정리합니다</b><small>인력 구성과 금액을 제도 기준에 맞춰 서류로 만들어 드립니다.</small></div></li>
-        </ul>
+  <section class="hero">
+    <svg class="heroart" viewBox="0 0 600 420" fill="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="hgA" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#087263"/><stop offset="1" stop-color="#C9821F"/>
+        </linearGradient>
+        <radialGradient id="hgB" cx="50%" cy="4%" r="86%">
+          <stop offset="0" stop-color="#E0A24A" stop-opacity=".40"/>
+          <stop offset="1" stop-color="#E0A24A" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <path d="M300 8 118 392h364L300 8Z" fill="url(#hgB)"/>
+      <g stroke="url(#hgA)" fill="none">
+        <circle cx="300" cy="248" r="176" stroke-width="1" opacity=".40"/>
+        <circle cx="300" cy="248" r="128" stroke-width="1" opacity=".30"/>
+        <circle cx="300" cy="248" r="80" stroke-width="1" opacity=".22"/>
+      </g>
+      <path d="M300 56v40M232 74l16 36M368 74l-16 36" stroke="#C9821F" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+      <path d="M96 392h408" stroke="#087263" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+      <g fill="#16171B">
+        <circle cx="152" cy="392" r="2.5" opacity=".30"/><circle cx="188" cy="392" r="2.5" opacity=".38"/>
+        <circle cx="224" cy="392" r="2.5" opacity=".46"/><circle cx="376" cy="392" r="2.5" opacity=".46"/>
+        <circle cx="412" cy="392" r="2.5" opacity=".38"/><circle cx="448" cy="392" r="2.5" opacity=".30"/>
+      </g>
+      <circle cx="262" cy="392" r="7" fill="#087263" fill-opacity=".9"/>
+      <circle cx="300" cy="392" r="10" fill="#C9821F" fill-opacity=".95"/>
+      <circle cx="338" cy="392" r="7" fill="#087263" fill-opacity=".9"/>
+      <path d="M262 392v-58M300 392v-84M338 392v-58" stroke="url(#hgA)" stroke-width="1.5" stroke-opacity=".55" stroke-linecap="round"/>
+    </svg>
+    <div class="hero-in">
+      <p class="herobadge"><span aria-hidden="true">●</span><span>${E(s.stageNote)}</span></p>
+      <h1>${E(s.tagline)}</h1>
+      <p class="one">${E(s.lede)}</p>
+      <div class="cta">
+        <a class="btn solid" href="#join">예술인이라면</a>
+        <a class="btn ghost" href="#org">기업·기관이라면</a>
       </div>
     </div>
-  </div></section>
+  </section>
 
-  <section class="page"><div class="wrap">
-    <div class="narrow">
-      <div class="kicker">촬영 원칙</div>
-      <h2 class="h2">찍지 않는 것을 먼저 정합니다</h2>
-      <p class="sub">장애 당사자를 촬영하는 일은 일반 행사 촬영과 다릅니다. 다섯 가지를 사전에 합의합니다.</p>
+  <section class="page">
+    <div class="wrap">
+      <p class="kicker">${E(D.who.kicker)}</p>
+      <h2 class="h2">${E(D.who.h)}</h2>
+      <p class="plain">${E(D.who.body)}</p>
+      ${chips(D.genres)}
     </div>
-    <ol class="numlist" id="ethics"></ol>
-  </div></section>
+  </section>
 
-  <section class="page alt"><div class="wrap">
-    <div class="narrow">
-      <div class="kicker">지금 단계</div>
-      <h2 class="h2">아직 없는 것도 적어둡니다</h2>
-      <p class="sub">실적이 없는 단계에서 있는 척하면 신뢰를 잃습니다. 그래서 그대로 적습니다.</p>
+  <section class="page alt">
+    <div class="wrap">
+      <p class="kicker">어떻게</p>
+      <h2 class="h2">무대가 생기는 순서</h2>
+      <p class="lede">법으로 이미 정해져 있는 자리가 있습니다. 인아츠는 그 자리를 무대로 바꿉니다.</p>
+      <div class="flow">
+        ${D.flow.map((f, i) => `
+        <div class="step">
+          ${icon(["target", "stage", "won"][i] || "plus")}
+          <span class="n" aria-hidden="true">${E(f.n)}</span>
+          <h3>${E(f.h)}</h3>
+          <p>${E(f.p)}</p>
+        </div>`).join("")}
+      </div>
+      ${nstrip(D.nums)}
     </div>
-    <div class="status" id="stage"></div>
-  </div></section>`;
+  </section>
+
+  <section class="page alt">
+    <div class="wrap">
+      <p class="kicker">${E(D.work.kicker)}</p>
+      <h2 class="h2">인아츠가 하는 일</h2>
+      <p class="lede">${E(D.work.lede)}</p>
+      ${workCards(D.work.items.slice(0, 4))}
+      <div class="cta"><a class="btn ghost" href="#work">여섯 가지 전부 보기</a></div>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="wrap">
+      <p class="kicker">함께할 분들</p>
+      <h2 class="h2">예술인께, 그리고 기업·기관께</h2>
+      <div class="aud">
+        ${[["a", a.artist], ["b", a.org]].map(([k, x]) => `
+        <div class="audbox ${k}">
+          <p class="who">${E(x.who)}</p>
+          <h3>${E(x.h)}</h3>
+          <ul>
+            ${x.items.map(([t, d]) => `
+            <li><span class="tick" aria-hidden="true">✓</span><span><b>${E(t)}</b><small>${E(d)}</small></span></li>`).join("")}
+          </ul>
+          <div class="cta"><a class="btn ${k === "a" ? "solid" : "ghost"}" href="${E(x.ctaHash)}">${E(x.cta)}</a></div>
+        </div>`).join("")}
+      </div>
+    </div>
+  </section>
+
+  <section class="page alt">
+    <div class="wrap">
+      ${bandimg("band-hall.webp", "객석과 무대를 그린 그림")}
+      <div class="cta" style="margin-top:2.2rem"><a class="btn solid" href="#contact">인아츠에 연락하기</a><a class="btn ghost" href="#work">하는 일 보기</a></div>
+    </div>
+  </section>`;
 }
 
-function vArtists(){
-  const cards = C.artists.map(a => `
-    <a class="card" href="#artist-${E(a.id)}" aria-label="${E(a.name)} — ${E(a.type)} · ${E(a.genre)} · ${E(a.region)} · 자세히 보기">
-      <div class="art" style="${hue(a.hue,46,24)}">
-        ${a.isSample ? '<span class="sm">예시 · 실제 인물 아님</span>' : ""}
-        <span class="ph" aria-hidden="true">작품 이미지 자리</span>
-      </div>
-      <div class="card-b">
-        <h3>${E(a.name)}</h3>
-        <div class="kind">${E(a.type)} · ${E(a.genre)} · ${E(a.region)}</div>
-        <div class="pills">${a.eligible.map((p,i)=>`<span class="pill${i===0?" on":""}">${E(p)}</span>`).join("")}</div>
-        <div class="more" aria-hidden="true">자세히 보기 →</div>
-      </div>
-    </a>`).join("");
+function vWork(){
   return `
-  <section class="page"><div class="wrap">
-    <div class="narrow">
-      <div class="kicker">아티스트 공간</div>
-      <h1 class="h2">한 사람에게 하나의 공간</h1>
-      <p class="lede">프로필, 작품, 공연 영상, 활동 이력이 한곳에 쌓입니다.</p>
-      <div class="samplenote" role="note"><b>아래 3팀은 예시입니다.</b> 구조를 보여주기 위해 만든 가상의 팀이며, 실제 인물이나 단체가 아닙니다. 참여 아티스트는 아직 섭외 전입니다.</div>
+  <section class="page">
+    <div class="wrap">
+      <p class="kicker">${E(D.work.kicker)}</p>
+      <h2 class="h2">${E(D.work.h)}</h2>
+      <p class="lede">${E(D.work.lede)}</p>
+      ${workCards(D.work.items)}
     </div>
-    <div class="gal">${cards || '<p class="load">등록된 아티스트가 아직 없습니다.</p>'}</div>
-  </div></section>`;
+  </section>
+
+  <section class="page alt">
+    <div class="wrap">
+      <p class="kicker">기록</p>
+      <h2 class="h2">무대가 끝나면 남는 것</h2>
+      <p class="lede">공연과 교육은 한 번 하고 끝납니다. 인아츠는 그것을 찍어 남깁니다. 사내보, 보도자료, 지속가능경영보고서에 바로 쓰실 수 있습니다.</p>
+      ${bandimg("band-record.webp", "촬영 장비를 그린 그림")}
+      ${cgrid(D.deliverables.map(x => ({ ic: x.ic, h: x.h, p: x.f, em: "쓰이는 곳 · " + x.u })))}
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="wrap">
+      <p class="kicker">촬영 원칙</p>
+      <h2 class="h2">찍기 전에 정하는 것</h2>
+      ${ilist(D.ethics)}
+    </div>
+  </section>`;
 }
 
-function vArtist(id){
-  const a = C.artists.find(x => x.id === id);
-  if (!a) return `<section class="page"><div class="wrap"><a class="back" href="#artists"><span aria-hidden="true">←</span> 아티스트 목록</a><h1 class="h2">찾을 수 없습니다</h1></div></section>`;
+function vJoin(){
+  const j = D.join, f = D.forArtists;
   return `
-  <section class="page"><div class="wrap">
-    <a class="back" href="#artists"><span aria-hidden="true">←</span> 아티스트 목록</a>
-    ${a.isSample ? '<div class="samplenote" role="note"><b>예시 자료입니다.</b> 이 아티스트는 구조를 보여주기 위해 만든 가상의 팀이며, 실제 인물이나 단체가 아닙니다.</div>' : ""}
-    <div class="dhead">
-      <div class="dart" style="${hue(a.hue,46,24)}">
-        ${a.isSample ? '<span class="sm">예시 · 실제 인물 아님</span>' : ""}
-        <span class="ph" aria-hidden="true">작품 이미지 자리</span>
-      </div>
-      <div>
-        <h1>${E(a.name)}</h1>
-        <div class="kind">${E(a.type)} · ${E(a.genre)} · ${E(a.region)}</div>
-        <p class="sub">${E(a.summary)}</p>
-        <div class="ratio"><b>${E(a.ratio)}%</b><span>${E(a.members)}</span></div>
-        <div class="bar"><i style="width:${Math.max(0,Math.min(100,Number(a.ratio)||0))}%"></i></div>
-        <div class="pills" style="margin-top:1.2rem">${a.eligible.map(p=>`<span class="pill on">${E(p)}</span>`).join("")}</div>
-      </div>
+  <section class="page">
+    <div class="wrap">
+      <p class="kicker">${E(j.kicker)}</p>
+      <h2 class="h2">${E(j.h)}</h2>
+      ${j.lede ? `<p class="lede">${E(j.lede)}</p>` : ""}
+      <figure class="band">
+        <img src="img/band-stage.webp" alt="" width="1600" height="893" loading="lazy" decoding="async">
+      </figure>
+
+      <h3 class="h2" style="font-size:1.3rem;margin-top:2.6rem">참여하시면 드리는 것</h3>
+      <div class="cgrid">${j.give.map(x => `
+        <div class="ccard gcard">
+          <span class="gb yn ${x.c === "비용 없음" ? "y" : "n"}">${E(x.c)}</span>
+          <span class="ci">${svgi(x.ic)}</span>
+          <b>${E(x.h)}</b>
+          <span>${E(x.p)}</span>
+        </div>`).join("")}</div>
+
+      <h3 class="h2" style="font-size:1.3rem;margin-top:3rem">요구하지 않는 것</h3>
+      ${cgrid(j.notAsk, "two")}
     </div>
-    <div class="cols2">
-      <div>
-        <h2 class="ch2">기본 정보</h2>
-        <ul class="kv">${a.specs.map(([k,v])=>`<li><span>${E(k)}</span><span>${E(v)}</span></li>`).join("")}</ul>
-      </div>
-      <div>
-        <h2 class="ch2">쌓인 활동 기록</h2>
-        <ul class="tl">${a.timeline.map(([d,t])=>`<li><time>${E(d)}</time><span>${E(t)}</span></li>`).join("")}</ul>
-      </div>
+  </section>
+
+  <section class="page alt">
+    <div class="wrap">
+      <p class="kicker">절차</p>
+      <h2 class="h2">신청하시면 이렇게 진행됩니다</h2>
+      <ol class="tline">${j.steps.map(([w, dd], i) => `
+        <li class="${i === 0 ? "on" : ""}"><span class="dot" aria-hidden="true">${i + 1}</span><span class="tw">${E(w)}</span><span class="td">${E(dd)}</span></li>`).join("")}</ol>
     </div>
-    <div class="dsec">
-      <h2 class="dsech">후원하면 어떤 제도에 해당하나</h2>
-      <div class="notebox">${E(a.note)}</div>
-      <div class="cta"><a class="btn solid" href="#contact">이 아티스트 후원 문의</a><a class="btn ghost" href="#sponsor">제도 안내 보기</a></div>
+  </section>
+
+  <section class="page alt">
+    <div class="wrap">
+      <p class="kicker">${E(f.kicker)}</p>
+      <h2 class="h2">${E(f.h)}</h2>
+      <p class="lede">${E(f.lede)}</p>
+      ${f.items.map(x => `
+      <div class="prog">
+        ${x.fig ? `<span class="pf">${E(x.fig)}</span>` : ""}
+        <div class="ph"><span>${svgi(x.ic)}</span><h3>${E(x.name)}</h3></div>
+        <span class="pw">${E(x.who)}</span>
+        <p>${E(x.body)}</p>
+        <span class="ps"><a href="${E(x.url)}" target="_blank" rel="noopener">${E(x.src)}</a></span>
+      </div>`).join("")}
     </div>
-  </div></section>`;
+  </section>
+
+  <section class="page">
+    <div class="wrap">
+      ${formBlock("join", j.form.h, j.form.note, "참여 신청")}
+    </div>
+  </section>`;
 }
 
-function vRecords(){
-  const rows = C.records.map(r => `
-    <li>
-      <time>${E(r.date)}</time>
-      <div class="who2">${E(r.artist)}</div>
-      <div class="what"><b>${E(r.title)}<span class="k">${E(r.kind)}</span></b><small>${E(r.detail)}</small></div>
-    </li>`).join("");
-  const del = C.deliverables.map(([a,b,c]) => `<tr><td><b>${E(a)}</b></td><td>${E(b)}</td><td><small>${E(c)}</small></td></tr>`).join("");
+function vOrg(){
+  const o = D.org, e = D.edu;
   return `
-  <section class="page"><div class="wrap">
-    <div class="narrow">
-      <div class="kicker">기록</div>
-      <h1 class="h2">등록하는 곳이 아니라 만드는 곳</h1>
-      <p class="lede">장애예술인 창작물을 등록하고 검색하는 공공 플랫폼은 이미 있습니다. 거기서 안 되는 것은 만들어주는 일입니다.</p>
-      <div class="samplenote" role="note"><b>아래 기록은 예시입니다.</b> 실제로 촬영한 기록이 아니며, 첫 촬영을 마치면 실제 기록으로 바뀝니다.</div>
+  <section class="page">
+    <div class="wrap">
+      <p class="kicker">${E(o.kicker)}</p>
+      <h2 class="h2">${E(o.h)}</h2>
+      <p class="lede">${E(o.lede)}</p>
+      <figure class="band">
+        <img src="img/band-link.webp" alt="" width="1600" height="893" loading="lazy" decoding="async">
+      </figure>
+      ${statTiles()}
+      ${progTable()}
     </div>
-    <ul class="rec">${rows || '<li><div class="what"><b>기록이 아직 없습니다</b><small>첫 촬영이 끝나면 여기에 쌓입니다.</small></div></li>'}</ul>
-  </div></section>
+  </section>
 
-  <section class="page alt"><div class="wrap">
-    <div class="narrow">
-      <div class="kicker">결과물</div>
-      <h2 class="h2">무엇이 나오나</h2>
-      <p class="sub">후원사가 그대로 쓸 수 있는 형태로 넘깁니다.</p>
+  <section class="page alt">
+    <div class="wrap">
+      <p class="kicker">${E(e.kicker)}</p>
+      <h2 class="h2">${E(e.h)}</h2>
+      <p class="lede">${E(e.lede)}</p>
+      ${bandimg("band-class.webp", "사무실에 작은 무대가 들어선 모습을 그린 그림")}
+      <div class="lawl">
+        ${e.laws.map(l => `
+        <div class="law">
+          <span class="lt">${svgi(l.ic)}${E(l.tag)}</span>
+          <blockquote>${E(l.text)}</blockquote>
+          <cite>${E(l.cite)}</cite>
+        </div>`).join("")}
+      </div>
+      <h3 class="h2" style="font-size:1.25rem;margin-top:2.8rem">${E(e.experience.h)}</h3>
+      <p class="plain">${E(e.experience.body)}</p>
+      <p class="hint"><a href="${E(e.experience.url)}" target="_blank" rel="noopener">${E(e.experience.source)}</a></p>
     </div>
-    <div class="tscroll" role="region" tabindex="0" aria-label="결과물 표 — 좌우로 넘겨 볼 수 있습니다"><table>
-      <caption class="vh">결과물 표 — 결과물, 형태, 쓰이는 곳</caption>
-      <thead><tr><th scope="col">결과물</th><th scope="col">형태</th><th scope="col">쓰이는 곳</th></tr></thead>
-      <tbody>${del}</tbody>
-    </table></div>
-  </div></section>`;
+  </section>
+
+  <section class="page">
+    <div class="wrap">
+      <p class="kicker">문의</p>
+      <h2 class="h2">교육을 준비하고 계시다면</h2>
+      <p class="lede">일정과 예산, 사업장 규모만 알려 주시면 가능한 방식을 정리해 보내드립니다.</p>
+      <div class="cta"><a class="btn solid" href="#contact">교육 문의하기</a></div>
+    </div>
+  </section>`;
 }
 
-function vSponsor(){
-  const rows = C.programs.map(p => `
-    <tr>
-      <td><b>${E(p.name)}</b><small>${E(p.label)}${p.duty ? ' <span class="dutytag">법정 의무</span>' : ""}</small></td>
-      <td class="fig">${E(p.figure)}<small style="font-weight:400;color:var(--fg-mid);font-family:var(--f-body);font-size:.8rem">${E(p.figureNote)}</small></td>
-      <td>${E(p.body)}<small style="margin-top:.5rem">출처 — ${E(p.source)}</small></td>
-    </tr>`).join("");
+function formBlock(kind, head, note, btn){
+  const ep = D.site.contact.formEndpoint;
+  const isJoin = kind === "join";
   return `
-  <section class="page"><div class="wrap">
-    <div class="narrow">
-      <div class="kicker">기업·기관 담당자용</div>
-      <h1 class="h2">500만원이 1,000만원이 됩니다</h1>
-      <p class="lede">기업과 예술단체가 1:1로 짝을 맺어 신청하면 기업이 낸 후원금만큼 국가가 추가로 지원합니다. 최대 100%까지입니다.</p>
-    </div>
-
-    <div class="money">
-      <div class="money-top">
-        <div class="eq">기업 500만원 <small>＋</small> 국가 500만원 <small>＝</small> 1,000만원</div>
-        <p>중소·중견기업 최소 500만원, 대기업 최소 1,000만원부터. 한 기업이 최대 두 단체를 후원할 수 있습니다.</p>
-      </div>
-      <div class="money-body">
-        <div class="mb">
-          <div class="flabel" id="size-label">기업 구분</div>
-          <div class="seg" role="group" aria-labelledby="size-label">
-            <button type="button" id="btn-sme" aria-pressed="true">중소·중견기업</button>
-            <button type="button" id="btn-large" aria-pressed="false">대기업</button>
-          </div>
-          <label for="amount">연간 후원금</label>
-          <div class="amt" id="amt-label">500만원</div>
-          <input type="range" id="amount" min="500" max="5000" step="100" value="500">
-          <p class="hint">최소 신청 금액 <span id="min-text">500만원</span></p>
-        </div>
-        <div class="mb">
-          <div class="row"><span>기업이 내는 돈</span><b id="o-company">5,000,000원</b></div>
-          <div class="row"><span>국가가 더하는 돈 (최대)</span><b id="o-match">5,000,000원</b></div>
-          <div class="row"><span>촬영·편집·기록</span><b>포함</b></div>
-          <div class="total"><span>예술인에게 전달 (최대)</span><b id="o-total">10,000,000원</b></div>
-          <p class="hint">실제 매칭률은 심사와 예산에 따라 달라집니다.</p>
-          <p class="vh" id="calc-live" aria-live="polite"></p>
-        </div>
-      </div>
-    </div>
-
-    <div class="narrow" style="margin-top:3.4rem">
-      <h2 class="h2" style="font-size:clamp(1.3rem,3vw,1.7rem)">돌아가고 있는 제도 네 가지</h2>
-      <p class="sub">그중 둘은 법으로 정해진 의무입니다.</p>
-    </div>
-    <div class="tscroll" role="region" tabindex="0" aria-label="기업·기관 제도 표 — 좌우로 넘겨 볼 수 있습니다"><table>
-      <caption class="vh">기업·기관 제도 표 — 제도, 규모, 내용</caption>
-      <thead><tr><th scope="col">제도</th><th scope="col">규모</th><th scope="col">내용</th></tr></thead>
-      <tbody>${rows}</tbody>
-    </table></div>
-  </div></section>
-
-  <section class="page alt"><div class="wrap">
-    <div class="narrow">
-      <div class="kicker">돈의 흐름</div>
-      <h2 class="h2">후원금은 저희 통장을 거치지 않습니다</h2>
-      <p class="sub">후원을 다루는 일에서 가장 먼저 의심받는 것은 돈입니다. 그래서 먼저 밝힙니다.</p>
-    </div>
-    <div class="tscroll" role="region" tabindex="0" aria-label="후원금 흐름 표 — 좌우로 넘겨 볼 수 있습니다"><table>
-      <caption class="vh">후원금 흐름 표 — 돈, 가는 곳, 저희가 보유하는가</caption>
-      <thead><tr><th scope="col">돈</th><th scope="col">가는 곳</th><th scope="col">저희가 보유하는가</th></tr></thead>
-      <tbody>
-        <tr><td><b>후원금</b></td><td>비영리단체 또는 예술인·단체에게 직접</td><td><b style="color:var(--ink)">아니오</b></td></tr>
-        <tr><td><b>국가 매칭금</b></td><td>공모 지침에 따라 집행</td><td>아니오</td></tr>
-        <tr><td><b>제작비</b></td><td>인아츠 (비영리단체)</td><td>예 — 별도 계약</td></tr>
-      </tbody>
-    </table></div>
-    <p class="sub" style="margin-top:1.6rem">촬영·편집·운영을 맡고 <b>제작비만</b> 별도 계약으로 받습니다. 사업 종료 후 지출 내역을 영수 단위로 정리해 제시합니다. 이 사업은 장애인 고용부담금을 줄이지 않습니다.</p>
-  </div></section>`;
+  <form class="ask" action="${E(ep)}" method="POST">
+    <p class="askh">${E(head)}</p>
+    <p class="asklede">${E(note)}</p>
+    <input type="hidden" name="_subject" value="${isJoin ? "인아츠 참여 신청" : "인아츠 문의"}">
+    <input type="hidden" name="구분" value="${isJoin ? "예술인 참여 신청" : "일반 문의"}">
+    <label for="f-name">이름 또는 단체명 <span class="req" aria-hidden="true">*</span><span class="vh">필수</span></label>
+    <input id="f-name" type="text" name="이름" required autocomplete="name">
+    <label for="f-mail">회신받을 이메일 <span class="req" aria-hidden="true">*</span><span class="vh">필수</span></label>
+    <input id="f-mail" type="text" name="이메일" required autocomplete="email" inputmode="email">
+    ${isJoin ? `
+    <label for="f-genre">분야 <span class="opt">(선택)</span></label>
+    <input id="f-genre" type="text" name="분야" placeholder="음악 · 무용 · 연극 · 미술 · 문학 · 그 밖">
+    <label for="f-hist">활동 이력 <span class="opt">(선택)</span></label>
+    <textarea id="f-hist" name="활동이력" placeholder="공연·전시 이력, 소속, 링크 등 아시는 만큼만"></textarea>
+    <label for="f-cert">예술활동증명을 가지고 계십니까 <span class="opt">(선택)</span></label>
+    <select id="f-cert" name="예술활동증명">
+      <option value="">선택하지 않음</option>
+      <option value="보유">가지고 있습니다</option>
+      <option value="신청중">신청해 두었습니다</option>
+      <option value="없음">없습니다</option>
+      <option value="모름">무엇인지 모릅니다</option>
+    </select>
+    <p class="fhint">없어도 참여하실 수 있습니다. 신청을 도와드립니다.</p>` : `
+    <label for="f-org">소속 <span class="opt">(선택)</span></label>
+    <input id="f-org" type="text" name="소속" autocomplete="organization">`}
+    <label for="f-msg">내용 <span class="req" aria-hidden="true">*</span><span class="vh">필수</span></label>
+    <textarea id="f-msg" name="내용" required></textarea>
+    <p class="fhint">${E(D.site.contact.privacyNote)}</p>
+    <button class="btn solid" type="submit">${E(btn)}</button>
+  </form>`;
 }
 
 function vContact(){
-  const c = C.site.contact;
+  const c = D.site.contact;
   const rows = [
-    ["단체·법인", c.org, false],
-    ["담당", c.person, false],
-    ["연락처", c.phone, true],
-    ["이메일", c.email, true],
-    ["활동 지역", c.base, false]
-  ].filter(([,v]) => v && String(v).trim()).map(([l,v,cp]) => `
-    <div class="crow">
-      <div class="cl">${E(l)}</div>
-      <div class="cv">${E(v)}</div>
-      ${cp ? `<button class="copy" type="button" data-copy="${E(v)}" aria-label="${E(l)} 복사">복사</button>` : "<span></span>"}
-    </div>`).join("");
-  const ep = String(c.formEndpoint || "").trim();
-  const form = ep ? `
-      <form class="ask" action="${E(ep)}" method="POST">
-        <h3 class="askh">문의 남기기</h3>
-        <p class="asklede">전화번호는 공개하지 않습니다. 남겨 주시면 이메일로 회신드립니다.</p>
-        <input type="hidden" name="subject" value="인아츠 홈페이지 문의">
-        <label for="f-name">이름 <span class="req" aria-hidden="true">*</span></label>
-        <input type="text" id="f-name" name="name" required autocomplete="name">
-        <label for="f-org">소속 <span class="opt">— 없으면 비워 두셔도 됩니다</span></label>
-        <input type="text" id="f-org" name="company" autocomplete="organization">
-        <label for="f-email">회신받을 이메일 <span class="req" aria-hidden="true">*</span></label>
-        <input type="email" id="f-email" name="email" required autocomplete="email" aria-describedby="f-email-h">
-        <p class="fhint" id="f-email-h">이 주소로만 회신합니다.</p>
-        <label for="f-who">어느 쪽이신가요</label>
-        <select id="f-who" name="구분">
-          <option>예술인 · 예술단체</option>
-          <option>기업 · 기관</option>
-          <option>그 밖에</option>
-        </select>
-        <label for="f-msg">문의 내용 <span class="req" aria-hidden="true">*</span></label>
-        <textarea id="f-msg" name="message" required aria-describedby="f-msg-h"></textarea>
-        <p class="fhint" id="f-msg-h">${E(c.privacyNote || "")}</p>
-        <button class="btn solid" type="submit">보내기</button>
-      </form>` : `
-      <div class="notebox" role="note"><b>문의 폼을 아직 연결하지 않았습니다.</b> 연결 전까지는 아래 연락처로 주시면 됩니다.</div>`;
+    ["building", "단체", c.org, false],
+    ["mail", "이메일", c.email, true],
+    ["pin", "사무소", c.base, false],
+    ["calendar", "설립", c.founded, false],
+    ["id", "등록", c.bizNo, false]
+  ];
   return `
-  <section class="page"><div class="wrap">
-    <div class="narrow">
-      <div class="kicker">문의</div>
-      <h1 class="h2">연락 주시면 찾아갑니다</h1>
-      <p class="lede">예술인·단체, 기업·기관 어느 쪽이든 괜찮습니다. 30분만 내어 주시면 설명드리겠습니다.</p>
-      ${form}
-      <div class="ctable">${rows}</div>
-      <p class="vh" id="copy-live" aria-live="polite"></p>
-      <div class="cols2" style="margin-top:3rem">
-        <div>
-          <h2 class="ch2">예술인·단체라면</h2>
-          <p class="sub" style="max-width:none">공연이나 작품 활동을 기록해 드립니다. 촬영·편집 비용은 받지 않습니다. 대신 그 결과물을 이 사이트와 후원 제안에 쓰게 해주시면 됩니다. 지분이나 공동명의는 없고, 콘텐츠 이용허락 계약만 맺습니다.</p>
-        </div>
-        <div>
-          <h2 class="ch2">기업·기관이라면</h2>
-          <p class="sub" style="max-width:none">참여 가능한 단체 후보, 일정표, 예산안, 계약서 초안을 가지고 찾아갑니다. 어떤 팀을 후원할지는 함께 고릅니다. 먼저 <a href="#sponsor">후원 안내</a>를 보시면 제도와 금액 구조를 확인하실 수 있습니다.</p>
-        </div>
+  <section class="page">
+    <div class="wrap">
+      <p class="kicker">문의</p>
+      <h2 class="h2">연락처</h2>
+      <p class="lede">메일로 주시면 가장 빠릅니다. 아래 양식도 같은 메일함으로 들어옵니다.</p>
+      ${bandimg("band-contact.webp", "편지와 길을 그린 그림")}
+      <div class="ctable">
+        ${rows.map(([ico, l, v, copy]) => `
+        <div class="crow">
+          <span class="cl">${svgi(ico)}${E(l)}</span>
+          <span class="cv">${E(v)}</span>
+          ${copy ? `<button class="copy" type="button" data-copy="${E(v)}">주소 복사</button>` : "<span></span>"}
+        </div>`).join("")}
       </div>
+      ${formBlock("contact", "문의 보내기", "참여 문의, 교육 사전 문의, 후원 제안, 취재 문의 모두 이곳으로 주십시오.", "보내기")}
     </div>
-  </div></section>`;
-}
-
-function vManage(){
-  return `
-  <section class="page"><div class="wrap">
-    <div class="narrow">
-      <div class="kicker">관리 도구</div>
-      <h1 class="h2">아티스트 추가하기</h1>
-      <p class="lede">아래를 채우고 <b>JSON 복사</b>를 누르면, 붙여넣을 코드가 만들어집니다. 그걸 데이터 파일의 artists 목록에 추가하면 사이트에 올라갑니다.</p>
-    </div>
-    <div class="pathnote">
-      붙여넣을 파일 — <code>data/content.json</code> 안의 <code>"artists"</code> 목록.
-      기존 항목 뒤에 쉼표를 붙이고 그 다음에 붙여넣으시면 됩니다.
-    </div>
-    <div class="mgwrap">
-      <div>
-        <label for="m-id">아이디 (영문·숫자, 주소에 쓰입니다)</label>
-        <input type="text" id="m-id" placeholder="onsori">
-        <label for="m-name">이름</label>
-        <input type="text" id="m-name" placeholder="온소리 앙상블">
-        <label for="m-type">구분</label>
-        <select id="m-type"><option>단체</option><option>개인</option></select>
-        <label for="m-genre">장르</label>
-        <input type="text" id="m-genre" placeholder="퓨전국악">
-        <label for="m-region">지역</label>
-        <input type="text" id="m-region" value="부산">
-        <label for="m-summary">소개 (두세 문장)</label>
-        <textarea id="m-summary" placeholder="어떤 작업을 하는 팀인지"></textarea>
-        <label for="m-members">구성</label>
-        <input type="text" id="m-members" placeholder="단원 9명 중 장애예술인 4명">
-        <label for="m-ratio">장애예술인 비율 (%)</label>
-        <input type="number" id="m-ratio" min="0" max="100" value="33">
-        <label for="m-hue">색 (0–360)</label>
-        <input type="number" id="m-hue" min="0" max="360" value="258">
-        <label for="m-sample">실제 아티스트인가요?</label>
-        <select id="m-sample"><option value="true">아니오 — 샘플입니다</option><option value="false">예 — 실제 아티스트입니다</option></select>
-        <label for="m-note">후원 시 해당 제도 설명</label>
-        <textarea id="m-note" placeholder="우선구매 기준 충족 여부 등"></textarea>
-        <button class="btn solid" id="m-make" type="button">JSON 만들기</button>
-      </div>
-      <div>
-        <h2 style="font-size:.8rem;letter-spacing:.1em;color:var(--fg-light);margin-bottom:1rem">붙여넣을 코드</h2>
-        <div class="out" id="m-out">왼쪽을 채우고 «JSON 만들기»를 누르세요.</div>
-        <button class="copy" id="m-copy" type="button" style="margin-top:1rem;padding:.6rem 1rem">JSON 복사</button>
-        <p class="hint">기본 정보(편성·공연 길이 등)와 활동 이력은 파일에서 직접 채우시거나 저에게 말씀하시면 넣어드립니다.</p>
-      </div>
-    </div>
-  </div></section>`;
-}
-
-/* ---------- routing ---------- */
-
-const BASE_TITLE = "인아츠 — 장애예술인의 활동을 기록하고, 후원할 곳을 찾아줍니다";
-const PAGE_TITLE = { artists:"아티스트", records:"기록", sponsor:"후원 안내", contact:"문의", manage:"관리 도구" };
-let booted = false;
-
-function setTitle(h){
-  let t = BASE_TITLE;
-  if (h.startsWith("artist-")) {
-    const a = (C.artists || []).find(x => x.id === h.slice(7));
-    t = (a ? a.name : "찾을 수 없습니다") + " — 인아츠";
-  } else if (PAGE_TITLE[h]) {
-    t = PAGE_TITLE[h] + " — 인아츠";
-  }
-  document.title = t;
-}
-
-/* 가로로 넘겨야 하는 표를 키보드로 움직인다. 브라우저 기본 동작에 기대지 않는다 */
-function wireScrollRegions(){
-  app.querySelectorAll(".tscroll").forEach(el => {
-    el.addEventListener("keydown", ev => {
-      if (el.scrollWidth <= el.clientWidth) return;
-      const step = Math.max(48, Math.round(el.clientWidth * 0.3));
-      if (ev.key === "ArrowRight") el.scrollLeft += step;
-      else if (ev.key === "ArrowLeft") el.scrollLeft -= step;
-      else if (ev.key === "End") el.scrollLeft = el.scrollWidth;
-      else if (ev.key === "Home") el.scrollLeft = 0;
-      else return;
-      ev.preventDefault();
-    });
-  });
-}
-
-/* 스티키 네비 높이만큼 초점 스크롤 여유를 둔다 (줄바꿈되면 높이가 변한다) */
-function fitNav(){
-  const n = document.querySelector("nav");
-  if (n) document.documentElement.style.scrollPaddingTop = (n.offsetHeight + 12) + "px";
-}
-
-/* 관리 도구는 내 컴퓨터에서만 연다. 공개 주소에서는 없는 화면으로 취급한다 */
-const LOCAL = ["localhost", "127.0.0.1", "[::1]", "::1", ""].includes(location.hostname);
-
-function route(){
-  if (!C) return;
-  let h = (location.hash || "#home").slice(1);
-  if (h === "manage" && !LOCAL) h = "home";
-  let html;
-  if (h.startsWith("artist-")) html = vArtist(h.slice(7));
-  else if (h === "artists") html = vArtists();
-  else if (h === "records") html = vRecords();
-  else if (h === "sponsor") html = vSponsor();
-  else if (h === "contact") html = vContact();
-  else if (h === "manage" && LOCAL) html = vManage();
-  else html = vHome();
-
-  app.innerHTML = html;
-  const navKey = h.startsWith("artist-") ? "artists" : (["artists","records","sponsor","contact"].includes(h) ? h : "home");
-  document.querySelectorAll("[data-nav]").forEach(el => el.classList.toggle("on", el.dataset.nav === navKey));
-  setTitle(h);
-  window.scrollTo(0, 0);
-  wireScrollRegions();
-  if (booted) { app.setAttribute("tabindex", "-1"); app.focus({ preventScroll: true }); }
-  booted = true;
-
-  if (navKey === "home") { fillEthics(); fillStage(); }
-  if (h === "sponsor") wireCalc();
-  if (h === "contact") wireCopy();
-  if (h === "manage" && LOCAL) wireManage();
-}
-
-function fillEthics(){
-  const el = document.getElementById("ethics");
-  if (el) el.innerHTML = C.ethics.map(t => `<li><span>${E(t)}</span></li>`).join("");
-}
-function fillStage(){
-  const el = document.getElementById("stage");
-  if (!el) return;
-  const s = C.stage;
-  el.innerHTML = `
-    <div class="sbox yes"><div class="lbl">있습니다</div><ul>${s.have.map(t=>`<li>${E(t)}</li>`).join("")}</ul></div>
-    <div class="sbox no"><div class="lbl">아직 없습니다</div><ul>${s.notYet.map(t=>`<li>${E(t)}</li>`).join("")}</ul></div>
-    <div class="sbox yes"><div class="lbl">순서</div><ul>${s.order.map(([a,b])=>`<li><b>${E(a)}</b> — ${E(b)}</li>`).join("")}</ul></div>`;
-}
-
-/* ---------- calculator ---------- */
-
-function wireCalc(){
-  const rng = document.getElementById("amount");
-  const sme = document.getElementById("btn-sme");
-  const lg = document.getElementById("btn-large");
-  if (!rng || !sme || !lg) return;
-  let large = false;
-  const render = () => {
-    const man = Number(rng.value), w = man * 10000;
-    document.getElementById("amt-label").textContent = won(man) + "만원";
-    /* 슬라이더 숫자를 "3000" 이 아니라 "3,000만원" 으로 읽게 한다 */
-    rng.setAttribute("aria-valuetext", won(man) + "만원");
-    const live = document.getElementById("calc-live");
-    if (live) live.textContent = "연간 후원금 " + won(man) + "만원 — 기업이 내는 돈 " + won(w)
-      + "원, 국가가 더하는 돈 최대 " + won(w) + "원, 예술인에게 전달 최대 " + won(w * 2) + "원";
-    document.getElementById("o-company").textContent = won(w) + "원";
-    document.getElementById("o-match").textContent = won(w) + "원";
-    document.getElementById("o-total").textContent = won(w * 2) + "원";
-  };
-  const setSize = v => {
-    large = v;
-    sme.setAttribute("aria-pressed", String(!v));
-    lg.setAttribute("aria-pressed", String(v));
-    const min = v ? 1000 : 500;
-    rng.min = String(min);
-    if (Number(rng.value) < min) rng.value = String(min);
-    document.getElementById("min-text").textContent = won(min) + "만원";
-    render();
-  };
-  sme.addEventListener("click", () => setSize(false));
-  lg.addEventListener("click", () => setSize(true));
-  rng.addEventListener("input", render);
-  setSize(false);
-}
-
-/* ---------- copy buttons ---------- */
-
-function copyText(btn, text){
-  const say = m => { const r = document.getElementById("copy-live"); if (r) r.textContent = m; };
-  const done = ok => {
-    const o = btn.textContent;
-    btn.textContent = ok ? "복사됨" : "복사 실패";
-    say(ok ? "복사했습니다." : "복사하지 못했습니다. 값을 직접 선택해 복사해 주십시오.");
-    setTimeout(() => { btn.textContent = o; }, 1600);
-  };
-  try {
-    navigator.clipboard.writeText(text).then(() => done(true)).catch(() => done(false));
-  } catch (e) { done(false); }
-}
-function wireCopy(){
-  document.querySelectorAll("[data-copy]").forEach(b => {
-    b.addEventListener("click", () => copyText(b, b.dataset.copy));
-  });
-}
-
-/* ---------- manage tool ---------- */
-
-function wireManage(){
-  const out = document.getElementById("m-out");
-  const mk = document.getElementById("m-make");
-  const cp = document.getElementById("m-copy");
-  if (!out || !mk) return;
-  const val = id => (document.getElementById(id).value || "").trim();
-  const build = () => {
-    const obj = {
-      id: val("m-id") || "new-artist",
-      name: val("m-name") || "이름",
-      type: val("m-type"),
-      genre: val("m-genre"),
-      region: val("m-region"),
-      isSample: val("m-sample") === "true",
-      hue: Number(val("m-hue")) || 258,
-      summary: val("m-summary"),
-      members: val("m-members"),
-      ratio: Number(val("m-ratio")) || 0,
-      specs: [["편성", ""], ["공연 길이", ""], ["이동 범위", ""], ["접근성", ""]],
-      eligible: ["공연 우선구매"],
-      note: val("m-note"),
-      timeline: [["2026.00", "활동 내용"]]
-    };
-    return JSON.stringify(obj, null, 2);
-  };
-  mk.addEventListener("click", () => { out.textContent = build(); });
-  cp.addEventListener("click", () => copyText(cp, out.textContent));
+  </section>`;
 }
 
 /* ---------- footer ---------- */
 
-function fillFooter(){
-  document.getElementById("sources").innerHTML =
-    C.sources.map(([t, u]) => `<li><a href="${E(u)}" target="_blank" rel="noopener">${E(t)}<span class="vh"> (새 창에서 열림)</span></a></li>`).join("");
-  document.getElementById("fnote").innerHTML =
-    `<p><b>${E(C.site.name)}</b>는 상표 출원을 준비 중인 이름입니다. 샘플로 표시된 아티스트와 기록은 구조를 보여주기 위한 예시이고, 제도와 숫자는 위 공개 자료에서 가져왔습니다.</p>`;
+function paintFoot(){
+  const c = D.site.contact;
+  document.getElementById("foot").innerHTML = `
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:2rem">
+    <div>
+      <p class="fbrand"><img src="brand/symbol-128.png" alt="" width="30" height="30"><b>${E(D.site.nameEn)}</b></p>
+      <ul>
+        <li>${E(c.org)}</li>
+        <li>${E(c.bizNo)}</li>
+        <li>${E(c.base)}</li>
+        <li>${E(c.email)}</li>
+      </ul>
+    </div>
+    <div>
+      <p class="fh">바로가기</p>
+      <ul>
+        <li><a href="#work">하는 일</a></li>
+        <li><a href="#join">참여</a></li>
+        <li><a href="#org">기업·기관</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="fnote">문의는 contact@in-arts.or.kr 로 주십시오.</p>`;
 }
 
-/* ---------- boot ---------- */
+/* ---------- routing ---------- */
+
+const routes = { home: vHome, work: vWork, join: vJoin, org: vOrg, contact: vContact };
+const alias = { edu: "org", system: "org", artists: "join", records: "work", sponsor: "org", now: "home" };
+
+function render(){
+  if (!D) return;
+  let key = (location.hash.replace("#", "").split("/")[0]) || "home";
+  if (alias[key]) key = alias[key];
+  if (!routes[key]) key = "home";
+  app.innerHTML = routes[key]();
+  document.querySelectorAll(".navlink").forEach(a => {
+    const on = a.dataset.r === key;
+    a.classList.toggle("on", on);
+    if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  window.scrollTo(0, 0);
+}
+
+app.addEventListener("click", ev => {
+  const b = ev.target.closest("[data-copy]");
+  if (!b) return;
+  const txt = b.getAttribute("data-copy");
+  const done = () => { const o = b.textContent; b.textContent = "복사했습니다"; setTimeout(() => { b.textContent = o; }, 1600); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, () => {});
+  else done();
+});
+
+window.addEventListener("hashchange", render);
 
 fetch("data/content.json", { cache: "no-store" })
-  .then(r => { if (!r.ok) throw new Error("status " + r.status); return r.json(); })
-  .then(data => {
-    C = data;
-    document.getElementById("stagebadge").textContent = C.site.isDemo ? "준비 단계" : C.site.base || "";
-    fillFooter();
-    route();
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(j => {
+    D = j;
+    document.title = D.site.name + " — " + D.site.tagline;
+    paintFoot();
+    render();
   })
   .catch(err => {
-    console.error("content.json 을 불러오지 못했습니다.", err);
-    app.innerHTML = `<section class="page"><div class="wrap"><div class="err">
-      <b>내용을 불러오지 못했습니다.</b><br>
-      잠시 뒤 새로 고침해 주십시오. 계속 같은 화면이 나오면 사이트 쪽 문제이니
-      조금 뒤에 다시 들러 주십시오.
-    </div></div></section>`;
+    app.innerHTML = '<section class="page"><div class="wrap narrow"><p class="err">내용을 불러오지 못했습니다. 잠시 뒤에 다시 열어 주십시오. (' + E(err.message) + ')</p></div></section>';
   });
-
-window.addEventListener("hashchange", route);
-window.addEventListener("resize", fitNav);
-window.addEventListener("load", fitNav);
-fitNav();
-
-document.getElementById("skiplink").addEventListener("click", e => {
-  e.preventDefault();
-  app.setAttribute("tabindex", "-1");
-  app.focus();
-});
 </script>
-</html>
+
