@@ -344,6 +344,13 @@ html{scroll-padding-top:6rem}
   .brand img{width:26px;height:26px}
 }
 
+/* 터치 화면: 입력칸 16px 미만이면 iOS가 화면을 확대함 / 메뉴 탭 영역 44px */
+@media (max-width:900px),(pointer:coarse){
+  input[type=text],input[type=number],textarea,select{font-size:16px}
+  .navlink{position:relative}
+  .navlink::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+}
+
 /* ── 아이콘 ───────────────────────────────── */
 .ico{width:1.5rem;height:1.5rem;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .iconbox{width:3rem;height:3rem;border-radius:15px;display:grid;place-items:center;background:var(--ink-soft);color:var(--ink);margin-bottom:1.05rem}
@@ -668,8 +675,7 @@ function vHome(){
       <p class="kicker">${E(D.work.kicker)}</p>
       <h2 class="h2">인아츠가 하는 일</h2>
       <p class="lede">${E(D.work.lede)}</p>
-      ${workCards(D.work.items.slice(0, 4))}
-      <div class="cta"><a class="btn ghost" href="#work">여섯 가지 전부 보기</a></div>
+      ${workCards(D.work.items)}
     </div>
   </section>
 
